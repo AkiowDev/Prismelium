@@ -18,7 +18,7 @@
                     <a href="<?= app_url('index.php?page=retributions') ?>">Rétributions</a>
                     <a href="<?= app_url('index.php?page=experimentations') ?>">Expérimentations</a>
                     <a href="<?= app_url('index.php?page=inscriptions') ?>" aria-current="page">Inscriptions</a>
-                    <a href="#">Gestion Planning</a>
+                    <a href="<?= app_url('index.php?page=planning') ?>">Gestion Planning</a>
                     <a href="#">Messagerie</a>
                     <a href="#">Paramètres</a>
                 </nav>

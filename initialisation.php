@@ -17,7 +17,7 @@ namespace {
     if ($projectPath === '/') {
         $projectPath = '';
     }
-
+    
     if (!defined('APP_BASE_URL')) {
         define('APP_BASE_URL', $projectPath);
     }

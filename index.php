@@ -27,6 +27,9 @@ switch ($page) {
     case 'inscriptions':
         (new \Prismelium\Controllers\InscriptionControleur())->index();
         break;
+    case 'planning':
+        (new \Prismelium\Controllers\GestionPlanningControleur())->index();
+        break;
     case 'retributions':
         (new \Prismelium\Controllers\GestionRetributionsControleur())->index();
         break;

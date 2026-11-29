@@ -18,7 +18,7 @@
                     <a href="<?= app_url('index.php?page=retributions') ?>">Rétributions</a>
                     <a href="<?= app_url('index.php?page=experimentations') ?>">Expérimentations</a>
                     <a href="<?= app_url('index.php?page=inscriptions') ?>">Inscriptions</a>
-                    <a href="#">Gestion Planning</a>
+                    <a href="<?= app_url('index.php?page=planning') ?>">Gestion Planning</a>
                     <a href="#">Messagerie</a>
                     <a href="#">Paramètres</a>
                 </nav>
@@ -50,7 +50,7 @@
                     </header>
                     <nav class="actions-menu" aria-label="Accès rapides">
                         <a class="actions-menu__bouton" href="<?= app_url('index.php?page=experimentations') ?>">gestion des expérimentations</a>
-                        <a class="actions-menu__bouton" href="#">Gérer le planning</a>
+                        <a class="actions-menu__bouton" href="<?= app_url('index.php?page=planning') ?>">Gérer le planning</a>
                         <a class="actions-menu__bouton" href="<?= app_url('index.php?page=inscriptions') ?>">Gérer les inscriptions</a>
                         <a class="actions-menu__bouton" href="<?= app_url('index.php?page=retributions') ?>">Gérer les rétributions</a>
                     </nav>
