@@ -10,6 +10,7 @@ const emptyResourceMessage = document.querySelector('#message-ressources-vides')
 const existingResourceCount = Number(document.querySelector('#ressources-associees').dataset.existingCount || 0);
 const existingDocumentCheckboxes = document.querySelectorAll('input[name="documents_a_supprimer[]"]');
 const digitalResources = new Map();
+const english = document.documentElement.lang === 'en';
 
 addRestrictionButton.addEventListener('click', () => {
     const row = document.createElement('label');
@@ -17,12 +18,12 @@ addRestrictionButton.addEventListener('click', () => {
     const number = customRestrictions.children.length + 1;
 
     row.className = 'restriction-personnalisee';
-    row.append(`Autre restriction ${number}`);
+    row.append(`${english ? 'Other restriction' : 'Autre restriction'} ${number}`);
     input.type = 'text';
     input.name = 'restriction_personnalisee[]';
     input.maxLength = 50;
     input.autocomplete = 'off';
-    input.setAttribute('aria-label', `Préciser la restriction ${number}`);
+    input.setAttribute('aria-label', `${english ? 'Specify restriction' : 'Préciser la restriction'} ${number}`);
     row.append(input);
     customRestrictions.append(row);
     input.focus();
@@ -30,7 +31,7 @@ addRestrictionButton.addEventListener('click', () => {
 
 consentFile.addEventListener('change', () => {
     const [file] = consentFile.files;
-    consentFileName.textContent = file ? file.name : 'Aucun fichier sélectionné';
+    consentFileName.textContent = file ? file.name : english ? 'No file selected' : 'Aucun fichier sélectionné';
 });
 
 const syncResourceInput = () => {
@@ -58,12 +59,12 @@ const renderResources = () => {
         icon.textContent = extension.toUpperCase().slice(0, 4);
         information.className = 'carte-ressource__informations';
         name.textContent = file.name;
-        type.textContent = 'Ressource numérique';
+        type.textContent = english ? 'Digital resource' : 'Ressource numérique';
         information.append(name, type);
         removeButton.className = 'carte-ressource__retirer';
         removeButton.type = 'button';
         removeButton.textContent = '×';
-        removeButton.setAttribute('aria-label', `Retirer ${file.name}`);
+        removeButton.setAttribute('aria-label', `${english ? 'Remove' : 'Retirer'} ${file.name}`);
         removeButton.addEventListener('click', () => {
             digitalResources.delete(key);
             syncResourceInput();
@@ -81,7 +82,9 @@ const renderResources = () => {
     const hasResources = totalResources > 0;
     emptyResourceMessage.hidden = hasResources;
     resourceCount.textContent = hasResources
-        ? `${totalResources} document${totalResources > 1 ? 's' : ''} associé${totalResources > 1 ? 's' : ''}`
+        ? english
+            ? `${totalResources} associated document${totalResources > 1 ? 's' : ''}`
+            : `${totalResources} document${totalResources > 1 ? 's' : ''} associé${totalResources > 1 ? 's' : ''}`
         : '';
 };
 

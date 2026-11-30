@@ -15,6 +15,9 @@
         maxPlaces: form.elements.namedItem('max_places'),
     };
     const events = Array.from(document.querySelectorAll('.planning-evenement'));
+    const deleteConfirmation = document.documentElement.lang === 'en'
+        ? 'Delete this session from the schedule?'
+        : 'Supprimer cette séance du planning ?';
 
     const clearSelection = () => {
         sessionIdInput.value = '';
@@ -41,7 +44,7 @@
     addButton.addEventListener('click', clearSelection);
 
     form.addEventListener('submit', (event) => {
-        if (event.submitter === deleteButton && !window.confirm('Supprimer cette séance du planning ?')) {
+        if (event.submitter === deleteButton && !window.confirm(deleteConfirmation)) {
             event.preventDefault();
         }
     });

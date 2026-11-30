@@ -46,7 +46,7 @@ final class GestionPlanningControleur extends Controleur
             }
             if ($selectedExperiment === null) {
                 http_response_code(404);
-                exit('Expérimentation introuvable pour votre équipe.');
+                exit(\lang_text('Expérimentation introuvable pour votre équipe.'));
             }
         }
 
@@ -162,7 +162,7 @@ final class GestionPlanningControleur extends Controleur
                 $session = $model->findSessionForTeam($selectedSessionId, $teamId);
                 if ($session === null || (int) $session['Id_Exp'] !== (int) $selectedExperiment['Id_Exp']) {
                     http_response_code(404);
-                    exit('Séance introuvable pour cette expérimentation.');
+                    exit(\lang_text('Séance introuvable pour cette expérimentation.'));
                 }
                 $formValues = $this->sessionFormValues($session);
             }

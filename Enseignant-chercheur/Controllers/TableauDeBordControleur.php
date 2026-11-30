@@ -19,8 +19,8 @@ final class TableauDeBordControleur extends Controleur
         foreach ($model->getUpcomingPlanning((int) $user['Id_Equipe']) as $day) {
             $date = new DateTimeImmutable($day['Date_Ses']);
             $planningDays[] = [
-                'date' => $date->format('d/m/Y'),
-                'events' => (int) $day['SessionCount'] . ' séance(s)',
+                'date' => $date->format(\language_code() === 'EN' ? 'm/d/Y' : 'd/m/Y'),
+                'events' => (int) $day['SessionCount'],
                 'current' => $date->format('Y-m-d') === date('Y-m-d'),
             ];
         }
@@ -41,7 +41,7 @@ final class TableauDeBordControleur extends Controleur
                 'type' => $category,
                 'title' => $type,
                 'description' => $activity['Erreur_Log'] ?: 'Activité enregistrée pour votre compte.',
-                'time' => (new DateTimeImmutable($activity['Date_Log']))->format('d/m/Y H:i'),
+                'time' => (new DateTimeImmutable($activity['Date_Log']))->format(\language_code() === 'EN' ? 'm/d/Y H:i' : 'd/m/Y H:i'),
             ];
         }
 

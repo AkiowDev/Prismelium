@@ -98,7 +98,7 @@ final class ExperimentationControleur extends Controleur
         $experimentId = is_string($rawId) ? filter_var($rawId, FILTER_VALIDATE_INT) : false;
         if ($experimentId === false || $experimentId < 1) {
             http_response_code(404);
-            exit('Expérimentation introuvable.');
+            exit(\lang_text('Expérimentation introuvable.'));
         }
 
         $model = new ExperimentationModele();
@@ -106,7 +106,7 @@ final class ExperimentationControleur extends Controleur
         $experiment = $model->findForTeam((int) $experimentId, $teamId);
         if ($experiment === null) {
             http_response_code(404);
-            exit('Expérimentation introuvable pour votre équipe.');
+            exit(\lang_text('Expérimentation introuvable pour votre équipe.'));
         }
 
         $participants = $model->participantsForDashboard((int) $experimentId, $teamId);
@@ -150,7 +150,7 @@ final class ExperimentationControleur extends Controleur
         $id = (is_string($rawId) || is_int($rawId)) ? filter_var($rawId, FILTER_VALIDATE_INT) : false;
         if ($id === false || $id < 1) {
             http_response_code(404);
-            exit('Expérimentation introuvable.');
+            exit(\lang_text('Expérimentation introuvable.'));
         }
         $this->form((int) $id);
     }
@@ -170,11 +170,11 @@ final class ExperimentationControleur extends Controleur
             $editingExperiment = $model->findForTeam($experimentId, (int) $researcher['Id_Equipe']);
             if ($editingExperiment === null) {
                 http_response_code(404);
-                exit('Expérimentation introuvable pour votre équipe.');
+                exit(\lang_text('Expérimentation introuvable pour votre équipe.'));
             }
             if ($editingExperiment['Statut_Exp'] === 'Archivée') {
                 http_response_code(403);
-                exit('Une expérimentation archivée ne peut pas être modifiée.');
+                exit(\lang_text('Une expérimentation archivée ne peut pas être modifiée.'));
             }
             $existingLimits = $model->getLimits($experimentId);
             $existingDocuments = $model->getDocuments($experimentId);
