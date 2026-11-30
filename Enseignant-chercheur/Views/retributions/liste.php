@@ -18,8 +18,8 @@
                     <a href="<?= app_url('index.php?page=retributions') ?>" aria-current="page">Rétributions</a>
                     <a href="<?= app_url('index.php?page=experimentations') ?>">Expérimentations</a>
                     <a href="<?= app_url('index.php?page=inscriptions') ?>">Inscriptions</a>
-                    <a href="<?= app_url('index.php?page=planning') ?>">Gestion Planning</a>
-                    <a href="<?= app_url('Messagerie/messagerie.php') ?>">Messagerie</a>
+                    <a href="#">Gestion Planning</a>
+                    <a href="#">Messagerie</a>
                     <a href="#">Paramètres</a>
                 </nav>
                 <img class="barre-laterale__logo-universite" src="<?= app_url('images/university-logo.png') ?>" alt="Le Mans Université">

@@ -20,6 +20,7 @@
                     <a href="<?= app_url('index.php?page=inscriptions') ?>">Inscriptions</a>
                     <a href="<?= app_url('index.php?page=planning') ?>">Gestion Planning</a>
                     <a href="<?= app_url('Messagerie/messagerie.php') ?>">Messagerie</a>
+                    //ffffff
                     <a href="#">Paramètres</a>
                 </nav>
                 <img class="barre-laterale__logo-universite" src="<?= app_url('images/university-logo.png') ?>" alt="Le Mans Université">
