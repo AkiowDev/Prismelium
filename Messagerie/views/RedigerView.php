@@ -1,17 +1,18 @@
 
 <link rel="stylesheet" href="<?= app_url('Messagerie/rediger.css') ?>">
+<link rel="stylesheet" href="<?= app_url('Enseignant-chercheur/css/stylesThemeDesktop.css?v=7') ?>">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
 
-    <title>Prismelium - Rédiger</title>
-<div class="rediger_message">
+    <title><?= lang_text('Prismelium - Rédiger') ?></title>
+<div class="rediger_message" data-theme="<?= ($_SESSION['theme_mode'] ?? 'Clair') === 'Sombre' ? 'dark' : 'light' ?>">
 
-    <h2>Nouveau message</h2>
+    <h2><?= lang_text('Nouveau message') ?></h2>
 
     <!-- Recherche du destinataire -->
     <form action="<?= app_url('Messagerie/rediger.php') ?>" method="POST">
 
         <label for="mail_destinataire">
-            Adresse mail du destinataire :
+            <?= lang_text('Adresse mail du destinataire :') ?>
         </label>
 
         <input
@@ -19,12 +20,12 @@
             id="mail_destinataire"
             name="mail_destinataire"
             value="<?= htmlspecialchars($recherche ?? '', ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>"
-            placeholder="Saisir une adresse mail"
+            placeholder="<?= lang_text('Saisir une adresse mail') ?>"
             required
         >
 
         <button type="submit" name="rechercher">
-            Rechercher
+            <?= lang_text('Rechercher') ?>
         </button>
 
     </form>
@@ -32,7 +33,7 @@
     <!-- Affichage des résultats -->
     <?php if (!empty($utilisateurs)): ?>
 
-        <h3>Résultats :</h3>
+        <h3><?= lang_text('Résultats :') ?></h3>
 
         <?php foreach ($utilisateurs as $utilisateur): ?>
 
@@ -68,7 +69,7 @@
             <?php if (!empty($destinataire)): ?>
 
             <h3>
-                Envoyer à
+                <?= lang_text('Envoyer à') ?>
                 <?= htmlspecialchars($destinataire['Prenom_User']) ?>
                 <?= htmlspecialchars($destinataire['Nom_User']) ?> :
             </h3>
@@ -78,14 +79,14 @@
             <textarea id="contenu" name="contenu" required></textarea>
 
             <button type="submit" name="envoyer">
-                Envoyer
+                <?= lang_text('Envoyer') ?>
             </button>
             <button type="submit" name="brouillon">
-                Enregistrer comme brouillon
+                <?= lang_text('Enregistrer comme brouillon') ?>
             </button>
         </form>
 
     <?php endif; ?>
 
-    <a href="<?= app_url('Messagerie/messagerie.php') ?>">Retour à la messagerie</a>
+    <a href="<?= app_url('Messagerie/messagerie.php') ?>"><?= lang_text('Retour à la messagerie') ?></a>
 </div>

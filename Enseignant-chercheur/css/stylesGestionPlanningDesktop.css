@@ -206,9 +206,9 @@ body {
 .planning-calendrier__jours,
 .planning-calendrier__colonnes {
     position: absolute;
-    left: 16px;
+    left: 0;
     display: grid;
-    width: calc(100% - 16px);
+    width: 100%;
     grid-template-columns: repeat(6, minmax(0, 1fr));
 }
 

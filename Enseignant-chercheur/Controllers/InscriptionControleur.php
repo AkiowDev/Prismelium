@@ -63,9 +63,9 @@ final class InscriptionControleur extends Controleur
         foreach ($enrollments as $enrollment) {
             try {
                 $age = (new DateTimeImmutable((string) $enrollment['Birth_User']))
-                    ->diff(new DateTimeImmutable('today'))->y . ' ans';
+                    ->diff(new DateTimeImmutable('today'))->y;
             } catch (\Exception $exception) {
-                $age = 'Âge indisponible';
+                $age = null;
             }
             $fullName = trim($enrollment['Prenom_User'] . ' ' . $enrollment['Nom_User']);
             $sessionDate = new DateTimeImmutable((string) $enrollment['Date_Ses']);

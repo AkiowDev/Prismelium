@@ -1,0 +1,256 @@
+html[data-theme="dark"] {
+    color-scheme: dark;
+    background: #151a23;
+    color: #e7eaf0;
+}
+
+html[data-theme="dark"] body {
+    background: #151a23;
+    color: #e7eaf0;
+}
+
+html[data-theme="dark"] .contenu-principal,
+html[data-theme="dark"] .menu-enseignant-chercheur__tableau,
+html[data-theme="dark"] .page-parametres {
+    background: #151a23;
+    color: #e7eaf0;
+}
+
+html[data-theme="dark"] .activites__panneau,
+html[data-theme="dark"] .activites__element,
+html[data-theme="dark"] .activites__vide,
+html[data-theme="dark"] .carte-experience,
+html[data-theme="dark"] .carte-inscription,
+html[data-theme="dark"] .carte-retribution,
+html[data-theme="dark"] .parametres-formulaire,
+html[data-theme="dark"] .parametres-theme,
+html[data-theme="dark"] .planning-calendrier__canevas,
+html[data-theme="dark"] .overlay-inscription,
+html[data-theme="dark"] .overlay-retribution,
+html[data-theme="dark"] .dialog-ressources {
+    border-color: #3b4352;
+    background-color: #222936;
+    color: #e7eaf0;
+}
+
+html[data-theme="dark"] .carte-experience__intitule,
+html[data-theme="dark"] .carte-inscription__nom,
+html[data-theme="dark"] .carte-inscription__experience,
+html[data-theme="dark"] .carte-retribution span,
+html[data-theme="dark"] .actions-menu__bouton {
+    background-color: #2a3241;
+    color: #e7eaf0;
+}
+
+html[data-theme="dark"] .carte-experience__intitule a {
+    color: #76baff;
+}
+
+html[data-theme="dark"] .selection-experiences {
+    color: #fff;
+}
+
+html[data-theme="dark"] .selection-experience {
+    color: #fff;
+}
+
+html[data-theme="dark"] .carte-experience__intitule small {
+    color: #e7eaf0;
+}
+
+html[data-theme="dark"] .etat-vide {
+    color: #fff;
+}
+
+html[data-theme="dark"] .recherche input {
+    color: #f0f2f6;
+}
+
+html[data-theme="dark"] .recherche input::placeholder {
+    color: #aeb8c7;
+}
+
+html[data-theme="dark"] .recherche,
+html[data-theme="dark"] .recherche__archive,
+html[data-theme="dark"] .recherche-retributions input[type="search"],
+html[data-theme="dark"] .planning-selection__experimentation select,
+html[data-theme="dark"] .planning-champ input,
+html[data-theme="dark"] .champ--titre input,
+html[data-theme="dark"] .champ--description textarea,
+html[data-theme="dark"] .restriction-langue select,
+html[data-theme="dark"] .restriction-age input,
+html[data-theme="dark"] .restriction-personnalisee input,
+html[data-theme="dark"] .parametres-theme {
+    border-color: #4a5364;
+    background-color: #1c222d;
+    color: #f0f2f6;
+}
+
+html[data-theme="dark"] .planning-calendrier__jour,
+html[data-theme="dark"] .planning-champ,
+html[data-theme="dark"] .activites__titre,
+html[data-theme="dark"] .description-experience p,
+html[data-theme="dark"] .formulaire-creation,
+html[data-theme="dark"] .recherche-retributions label,
+html[data-theme="dark"] .activites__contenu h3,
+html[data-theme="dark"] .parametres-section__description,
+html[data-theme="dark"] .parametres-theme__texte small {
+    color: #e7eaf0;
+}
+
+html[data-theme="dark"] .restriction-genre label,
+html[data-theme="dark"] .restriction-lunettes label,
+html[data-theme="dark"] .fiche-consentement__fichier {
+    color: #e7eaf0;
+}
+
+html[data-theme="dark"] .activites__contenu p,
+html[data-theme="dark"] .activites__heure,
+html[data-theme="dark"] .inscriptions-vides,
+html[data-theme="dark"] .retributions-vides,
+html[data-theme="dark"] .overlay-inscription__session,
+html[data-theme="dark"] .overlay-inscription__consentements p,
+html[data-theme="dark"] .dialog-ressources__liste small,
+html[data-theme="dark"] .liste-contacts > p {
+    color: #e7eaf0;
+}
+
+html[data-theme="dark"] .overlay-inscription__consentements h3,
+html[data-theme="dark"] .overlay-inscription__consentements li a,
+html[data-theme="dark"] .overlay-inscription__profil-detail dt,
+html[data-theme="dark"] .dialog-ressources__entete h2,
+html[data-theme="dark"] .planning-semaine a,
+html[data-theme="dark"] .carte-experience__intitule .carte-experience__tableau:hover {
+    color: #76baff;
+}
+
+html[data-theme="dark"] .planning-semaine {
+    color: #e7eaf0;
+}
+
+html[data-theme="dark"] .planning-semaine a {
+    border-color: #566072;
+}
+
+html[data-theme="dark"] .planning-semaine a:hover {
+    background: #2a3241;
+}
+
+html[data-theme="dark"] .planning-message--erreur {
+    color: #ffaaaa;
+}
+
+html[data-theme="dark"] .planning-message--succes {
+    color: #9de3a1;
+}
+
+html[data-theme="dark"] .dialog-ressources__fermer {
+    color: #e7eaf0;
+}
+
+html[data-theme="dark"] .planning-calendrier__colonnes::before {
+    background-image: repeating-linear-gradient(
+        to bottom,
+        #566072 0,
+        #566072 1px,
+        transparent 1px,
+        transparent 50px
+    );
+}
+
+html[data-theme="dark"] .planning-calendrier__jour + .planning-calendrier__jour,
+html[data-theme="dark"] .planning-calendrier__colonne + .planning-calendrier__colonne,
+html[data-theme="dark"] .planning-calendrier__jour:first-child,
+html[data-theme="dark"] .planning-calendrier__colonne:first-child,
+html[data-theme="dark"] .planning-calendrier__jour:nth-child(5),
+html[data-theme="dark"] .planning-calendrier__colonne:nth-child(5) {
+    border-color: #566072;
+}
+
+html[data-theme="dark"] .parametres-section h2,
+html[data-theme="dark"] .parametres-themes legend {
+    color: #76baff;
+}
+
+html[data-theme="dark"] .parametres-theme:has(input:checked) {
+    border-color: #76baff;
+}
+
+html[data-theme="dark"] .body_messagerie,
+html[data-theme="dark"] .body_messagerie .contenu_message,
+html[data-theme="dark"] .body_messagerie .barre_choix,
+html[data-theme="dark"] .body_messagerie .barre_messages {
+    background-color: #151a23;
+    color: #e7eaf0;
+}
+
+html[data-theme="dark"] .body_messagerie .entete_messages,
+html[data-theme="dark"] .body_messagerie .entete_contenu {
+    border-color: #3b4352;
+    background-color: #222936;
+    color: #e7eaf0;
+}
+
+html[data-theme="dark"] .body_messagerie .adresse_utilisateur,
+html[data-theme="dark"] .body_messagerie .dossier,
+html[data-theme="dark"] .body_messagerie .message,
+html[data-theme="dark"] .body_messagerie .informations_message,
+html[data-theme="dark"] .body_messagerie .corps_message {
+    border-color: #3b4352;
+    background-color: #222936;
+    color: #e7eaf0;
+}
+
+html[data-theme="dark"] .body_messagerie .message.lu .expediteur,
+html[data-theme="dark"] .body_messagerie .message.lu .objet,
+html[data-theme="dark"] .body_messagerie .date,
+html[data-theme="dark"] .body_messagerie .date_message {
+    color: #e7eaf0;
+}
+
+html[data-theme="dark"] .body_messagerie .message.non_lu .expediteur,
+html[data-theme="dark"] .body_messagerie .message.non_lu .objet {
+    color: #b8d8ff;
+}
+
+html[data-theme="dark"] .body_messagerie .dossier:hover,
+html[data-theme="dark"] .body_messagerie .message:hover {
+    background-color: #2a3241;
+}
+
+html[data-theme="dark"] .body_messagerie .recherche-contacts input {
+    color: #171717;
+}
+
+html[data-theme="dark"] .body_messagerie .contact p {
+    color: #555;
+}
+
+.rediger_message[data-theme="dark"] {
+    border-color: #3b4352;
+    background-color: #222936;
+    color: #e7eaf0;
+}
+
+.rediger_message[data-theme="dark"] h2 {
+    border-color: #3b4352;
+    background-color: #2a3241;
+    color: #e7eaf0;
+}
+
+.rediger_message[data-theme="dark"] label,
+.rediger_message[data-theme="dark"] h3 {
+    color: #e7eaf0;
+}
+
+.rediger_message[data-theme="dark"] input[type="text"],
+.rediger_message[data-theme="dark"] textarea {
+    border-color: #4a5364;
+    background-color: #1c222d;
+    color: #f0f2f6;
+}
+
+.rediger_message[data-theme="dark"] input[type="text"]::placeholder {
+    color: #aeb8c7;
+    opacity: 1;
+}

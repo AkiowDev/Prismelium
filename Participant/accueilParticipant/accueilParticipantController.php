@@ -4,6 +4,7 @@
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
+require_once __DIR__ . '/../../language.php';
 
 if (!isset($_SESSION['user_id']) || !isset($_SESSION['user_mail'])){
     header('Location: ../../Connexion/connexionController.php');
@@ -38,10 +39,10 @@ if ((int) $user['Id_Role'] !== 3) {
 }
 
 $planningDays = [
-    ['date' => date('d/m/Y'), 'events' => '3 événements notés', 'current' => true],
-    ['date' => date('d/m/Y', strtotime('+1 day')), 'events' => '5 événements notés', 'current' => false],
-    ['date' => date('d/m/Y', strtotime('+2 day')), 'events' => '4 événements notés', 'current' => false],
-    ['date' => date('d/m/Y', strtotime('+3 day')), 'events' => '99 événements notés', 'current' => false],
+    ['date' => date(language_code() === 'EN' ? 'm/d/Y' : 'd/m/Y'), 'events' => '3 événements notés', 'current' => true],
+    ['date' => date(language_code() === 'EN' ? 'm/d/Y' : 'd/m/Y', strtotime('+1 day')), 'events' => '5 événements notés', 'current' => false],
+    ['date' => date(language_code() === 'EN' ? 'm/d/Y' : 'd/m/Y', strtotime('+2 day')), 'events' => '4 événements notés', 'current' => false],
+    ['date' => date(language_code() === 'EN' ? 'm/d/Y' : 'd/m/Y', strtotime('+3 day')), 'events' => '99 événements notés', 'current' => false],
 ];
 
 require_once __DIR__ . '/accueilParticipantView.php';
