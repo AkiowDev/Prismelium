@@ -15,7 +15,7 @@ $weekEndLabel = $weekStart->modify('+7 days')->format('d/m/Y');
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Gestion du planning — Bureau</title>
     <link rel="stylesheet" href="<?= app_url('Enseignant-chercheur/css/stylesGEDesktop.css?v=4') ?>">
-    <link rel="stylesheet" href="<?= app_url('Enseignant-chercheur/css/stylesGestionPlanningDesktop.css?v=3') ?>">
+    <link rel="stylesheet" href="<?= app_url('Enseignant-chercheur/css/stylesGestionPlanningDesktop.css?v=4') ?>">
 </head>
 <body>
     <div class="application">
@@ -29,7 +29,7 @@ $weekEndLabel = $weekStart->modify('+7 days')->format('d/m/Y');
                     <a href="<?= app_url('index.php?page=experimentations') ?>">Expérimentations</a>
                     <a href="<?= app_url('index.php?page=inscriptions') ?>">Inscriptions</a>
                     <a href="<?= app_url('index.php?page=planning') ?>" aria-current="page">Gestion Planning</a>
-                    <a href="#">Messagerie</a>
+                    <a href="<?= app_url('Messagerie/messagerie.php') ?>">Messagerie</a>
                     <a href="#">Paramètres</a>
                 </nav>
                 <img class="barre-laterale__logo-universite" src="<?= app_url('images/university-logo.png') ?>" alt="Le Mans Université">
@@ -71,7 +71,6 @@ $weekEndLabel = $weekStart->modify('+7 days')->format('d/m/Y');
                                 <?php endforeach; ?>
                             <?php endif; ?>
                         </select>
-                        <img src="<?= app_url('images/planning-dropdown.svg') ?>" alt="" aria-hidden="true">
                     </form>
 
                     <nav class="planning-semaine" aria-label="Navigation des semaines">
@@ -167,26 +166,6 @@ $weekEndLabel = $weekStart->modify('+7 days')->format('d/m/Y');
                                         <?php endforeach; ?>
                                     </div>
                                 <?php endforeach; ?>
-                            </div>
-                            <div class="planning-calendrier__lignes" aria-hidden="true">
-                                <img class="planning-calendrier__ligne-haute" src="<?= app_url('images/planning-grid-horizontal.svg') ?>" alt="">
-                                <?php for ($line = 0; $line < 13; $line++): ?>
-                                    <img
-                                        class="planning-calendrier__ligne"
-                                        src="<?= app_url('images/planning-grid-row.svg') ?>"
-                                        alt=""
-                                        style="top: <?= 73 + ($line * 50) ?>px"
-                                    >
-                                <?php endfor; ?>
-                            </div>
-                            <div class="planning-calendrier__separateurs" aria-hidden="true">
-                                <?php for ($line = 0; $line < 6; $line++): ?>
-                                    <img
-                                        src="<?= app_url('images/' . ($line === 4 ? 'planning-grid-vertical-strong.svg' : 'planning-grid-vertical.svg')) ?>"
-                                        alt=""
-                                        style="left: <?= $line * (100 / 6) ?>%"
-                                    >
-                                <?php endfor; ?>
                             </div>
                         </div>
                     </div>

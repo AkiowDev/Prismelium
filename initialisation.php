@@ -17,7 +17,7 @@ namespace {
     if ($projectPath === '/') {
         $projectPath = '';
     }
-    
+
     if (!defined('APP_BASE_URL')) {
         define('APP_BASE_URL', $projectPath);
     }
@@ -28,14 +28,15 @@ namespace {
             return;
         }
 
-        if ($class === 'Prismelium\\Controllers\\ConnexionControleur') {
-            $file = __DIR__ . '/connexion/connexionControleur.php';
-        } elseif ($class === 'Prismelium\\Models\\ConnexionModele') {
-            $file = __DIR__ . '/connexion/connexionModele.php';
+        if ($class === 'Prismelium\\Controllers\\ConnexionController') {
+            $file = __DIR__ . '/Connexion/connexionController.php';
+        } elseif ($class === 'Prismelium\\Models\\ConnexionModel') {
+            $file = __DIR__ . '/Connexion/connexionModel.php';
         } else {
             $relativeClass = substr($class, strlen($prefix));
             $file = __DIR__ . '/Enseignant-chercheur/' . str_replace('\\', '/', $relativeClass) . '.php';
         }
+
         if (is_file($file)) {
             require_once $file;
         }
@@ -72,7 +73,7 @@ namespace Prismelium {
         protected function render(string $template, array $data = []): void
         {
             $templatePath = $template === 'connexionView'
-                ? __DIR__ . '/connexion/connexionView.php'
+                ? __DIR__ . '/Connexion/connexionView.php'
                 : __DIR__ . '/Enseignant-chercheur/Views/' . $template . '.php';
             if (!is_file($templatePath)) {
                 throw new \RuntimeException('View not found: ' . $template);

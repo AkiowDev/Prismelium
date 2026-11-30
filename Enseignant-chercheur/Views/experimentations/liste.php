@@ -18,7 +18,7 @@
                     <a class="actuel" href="<?= app_url('index.php?page=experimentations') ?>" aria-current="page">Expérimentations</a>
                     <a href="<?= app_url('index.php?page=inscriptions') ?>">Inscriptions</a>
                     <a href="<?= app_url('index.php?page=planning') ?>">Gestion Planning</a>
-                    <a href="#">Messagerie</a>
+                    <a href="<?= app_url('Messagerie/messagerie.php') ?>">Messagerie</a>
                     <a href="#">Paramètres</a>
                 </nav>
                 <img class="barre-laterale__logo-universite" src="<?= app_url('images/university-logo.png') ?>" alt="Le Mans Université">

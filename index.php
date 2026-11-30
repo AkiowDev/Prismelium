@@ -1,5 +1,8 @@
 <?php
 declare(strict_types=1);
+ini_set('display_errors', '1');
+ini_set('display_startup_errors', '1');
+error_reporting(E_ALL);
 
 require_once __DIR__ . '/initialisation.php';
 
@@ -7,7 +10,7 @@ $page = is_string($_GET['page'] ?? null) ? $_GET['page'] : 'connexion';
 
 switch ($page) {
     case 'connexion':
-        (new \Prismelium\Controllers\ConnexionControleur())->login();
+        (new \Prismelium\Controllers\ConnexionController())->login();
         break;
     case 'enseignant-chercheur':
         (new \Prismelium\Controllers\TableauDeBordControleur())->index();
@@ -37,3 +40,6 @@ switch ($page) {
         http_response_code(404);
         echo 'Page introuvable.';
 }
+?>
+
+

@@ -47,19 +47,23 @@ body {
     padding: 0 37px 0 6px;
 }
 
+.planning-selection__experimentation::after {
+    position: absolute;
+    top: 16px;
+    right: 12px;
+    width: 0;
+    height: 0;
+    border-top: 7px solid #111;
+    border-right: 6px solid transparent;
+    border-left: 6px solid transparent;
+    content: "";
+    pointer-events: none;
+}
+
 .planning-selection__experimentation select:focus-visible,
 .planning-champ input:focus-visible {
     outline: 2px solid #0073c5;
     outline-offset: 2px;
-}
-
-.planning-selection__experimentation > img {
-    position: absolute;
-    top: 8px;
-    right: 7px;
-    width: 24px;
-    height: 24px;
-    pointer-events: none;
 }
 
 .planning-semaine {
@@ -211,6 +215,8 @@ body {
 .planning-calendrier__jours {
     top: 0;
     height: 73px;
+    border-top: 1px solid #111;
+    border-bottom: 1px solid #111;
 }
 
 .planning-calendrier__jour {
@@ -220,6 +226,21 @@ body {
     align-items: center;
     color: #808080;
     padding-top: 14px;
+}
+
+.planning-calendrier__jour + .planning-calendrier__jour,
+.planning-calendrier__colonne + .planning-calendrier__colonne {
+    border-left: 1px solid #777;
+}
+
+.planning-calendrier__jour:first-child,
+.planning-calendrier__colonne:first-child {
+    border-left: 1px solid #777;
+}
+
+.planning-calendrier__jour:nth-child(5),
+.planning-calendrier__colonne:nth-child(5) {
+    border-left: 2px solid #111;
 }
 
 .planning-calendrier__jour span {
@@ -238,6 +259,20 @@ body {
 .planning-calendrier__colonnes {
     top: 73px;
     height: 694px;
+}
+
+.planning-calendrier__colonnes::before {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+        to bottom,
+        #777 0,
+        #777 1px,
+        transparent 1px,
+        transparent 50px
+    );
+    content: "";
+    pointer-events: none;
 }
 
 .planning-calendrier__colonne {
@@ -302,46 +337,6 @@ body {
     line-height: 14px;
     text-overflow: ellipsis;
     white-space: nowrap;
-}
-
-.planning-calendrier__lignes,
-.planning-calendrier__separateurs {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-    pointer-events: none;
-}
-
-.planning-calendrier__ligne-haute,
-.planning-calendrier__ligne {
-    position: absolute;
-    left: 16px;
-    display: block;
-    height: auto;
-}
-
-.planning-calendrier__ligne-haute {
-    top: 0;
-    width: calc(100% - 16px);
-}
-
-.planning-calendrier__ligne {
-    left: 18px;
-    width: calc(100% - 18px);
-}
-
-.planning-calendrier__separateurs {
-    left: 16px;
-}
-
-.planning-calendrier__separateurs img {
-    position: absolute;
-    top: 0;
-    display: block;
-    width: 767px;
-    height: 1px;
-    transform: rotate(90deg);
-    transform-origin: top left;
 }
 
 .planning-message {
