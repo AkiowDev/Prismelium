@@ -1,17 +1,16 @@
 <?php
 
-session_start();
-
-if (!isset($_SESSION['user_id'])) {
-    header('Location: /Prismelium/Connexion/connexionView.php');
-    exit;
-}
-
 require_once __DIR__ . '/load_database.php';
 require_once __DIR__ . '/models/Models.php';
 
+$idUtilisateur = filter_var($_SESSION['user_id'] ?? null, FILTER_VALIDATE_INT);
+if ($idUtilisateur === false || $idUtilisateur < 1) {
+    header('Location: ' . app_url('index.php?page=connexion'));
+    exit;
+}
+
 // Récupérer le texte de recherche
-$recherche = trim($_GET['recherche'] ?? '');
+$recherche = is_string($_GET['recherche'] ?? null) ? trim($_GET['recherche']) : '';
 
 // Récupérer les contacts
 $contacts = recupererContacts($pdo, $recherche);
@@ -20,7 +19,7 @@ $contacts = recupererContacts($pdo, $recherche);
 $type_messages = 'contact';
 $message_selectionne = null;
 
-$messages = recupererMessages($pdo, $_SESSION['user_id']);
+$messages = recupererMessages($pdo, $idUtilisateur);
 
 $page = 'contacts';
 

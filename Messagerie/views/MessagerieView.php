@@ -13,7 +13,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="messagerie.css">
+    <link rel="stylesheet" href="<?= app_url('Messagerie/messagerie.css') ?>">
 
     <title>Prismelium - Messagerie</title>
 </head>
@@ -26,7 +26,7 @@
 
         <div id="barre_laterale_logo">
             <img
-                src="https://cdn-web.univ-lemans.fr/um_images/logos/logo.svg"
+                src="<?= app_url('images/university-logo.png') ?>"
                 id="logo"
                 alt="Logo Le Mans Université"
             >
@@ -34,30 +34,30 @@
 
         <nav class="sidebar-menu">
 
-            <a href="rediger.php" class="menu-item active">
+            <a href="<?= app_url('Messagerie/rediger.php') ?>" class="menu-item active">
                 <span class="icon">
-                    <img src="../../Prismelium/images/rediger.png" alt="Rédiger">
+                    <img src="<?= app_url('images/rediger.png') ?>" alt="">
                 </span>
                 <span>Rédiger</span>
             </a>
 
-            <a href="contacts.php" class="menu-item">
+            <a href="<?= app_url('Messagerie/contacts.php') ?>" class="menu-item">
                 <span class="icon">
-                    <img src="../../Prismelium/images/contacts.png" alt="Contacts">
+                    <img src="<?= app_url('images/contacts.png') ?>" alt="">
                 </span>
                 <span>Contacts</span>
             </a>
 
             <a href="#" class="menu-item">
                 <span class="icon">
-                    <img src="../../Prismelium/images/parametres.png" alt="Paramètres">
+                    <img src="<?= app_url('images/parametres.png') ?>" alt="">
                 </span>
                 <span>Paramètres</span>
             </a>
 
-            <a href="Deconnexion.php" class="menu-item">
+            <a href="<?= app_url('Messagerie/Deconnexion.php') ?>" class="menu-item">
                 <span class="icon">
-                    <img src="../../Prismelium/images/Deconnexion.png" alt="Deconnexion">
+                    <img src="<?= app_url('images/Deconnexion.png') ?>" alt="">
                 </span>
                 <span>Deconnexion</span>
             </a>
@@ -72,31 +72,31 @@
     <div class="barre_choix">
 
         <div class="adresse_utilisateur">
-            <p><strong><?= htmlspecialchars($_SESSION['user_mail'], ENT_QUOTES, 'UTF-8') ?></strong></p>
+            <p><strong><?= htmlspecialchars((string) ($_SESSION['user_mail'] ?? ''), ENT_QUOTES, 'UTF-8') ?></strong></p>
         </div>
 
         <div class="liste_dossiers">
 
-            <a href="messagerie.php?type=recus"
+            <a href="<?= app_url('Messagerie/messagerie.php?type=recus') ?>"
                 class="dossier <?= $type_messages === 'recus' ? 'actif' : '' ?>">
                 <span class="icon">
-                    <img src="../../Prismelium/images/reception.png" alt="Boîte de réception">
+                    <img src="<?= app_url('images/reception.png') ?>" alt="">
                 </span>
                 <span>Boîte de réception</span>
             </a>
 
-            <a href="messagerie.php?type=brouillon"
+            <a href="<?= app_url('Messagerie/messagerie.php?type=brouillon') ?>"
                 class="dossier <?= $type_messages === 'brouillon' ? 'actif' : '' ?>">
                 <span class="icon">
-                    <img src="../../Prismelium/images/brouillon.png" alt="Brouillon">
+                    <img src="<?= app_url('images/brouillon.png') ?>" alt="">
                 </span>
                 <span>Brouillons</span>
             </a>
 
-            <a href="messagerie.php?type=envoyes"
+            <a href="<?= app_url('Messagerie/messagerie.php?type=envoyes') ?>"
             class="dossier <?= $type_messages === 'envoyes' ? 'actif' : '' ?>">
                 <span class="icon">
-                    <img src="../../Prismelium/images/envoyes.png" alt="Envoyés">
+                    <img src="<?= app_url('images/envoyes.png') ?>" alt="">
                 </span>
                 <span>Envoyés</span>
             </a>
@@ -104,14 +104,14 @@
 
             <div class="dossier">
                 <span class="icon">
-                    <img src="../../Prismelium/images/pourriel.png" alt="Pourriels">
+                    <img src="<?= app_url('images/pourriel.png') ?>" alt="">
                 </span>
                 <span>Pourriels</span>
             </div>
 
             <div class="dossier">
                 <span class="icon">
-                    <img src="../../Prismelium/images/corbeille.png" alt="Corbeille">
+                    <img src="<?= app_url('images/corbeille.png') ?>" alt="">
                 </span>
                 <span>Corbeille</span>
             </div>
@@ -133,7 +133,7 @@
             <?php foreach ($messages as $message): ?>
 
                 <a
-                    href="messagerie.php?type=<?= htmlspecialchars($type_messages, ENT_QUOTES, 'UTF-8') ?>&message=<?= (int)$message['Id_Msg'] ?>"
+                    href="<?= app_url('Messagerie/messagerie.php?type=' . rawurlencode($type_messages) . '&message=' . (int) $message['Id_Msg']) ?>"
                     class="message <?= (int)$message['lu_Msg'] === 0 ? 'non_lu' : 'lu' ?>"
                 >
 
@@ -256,7 +256,7 @@
 
             <div class="pas_de_message">
                 <img
-                    src="../../Prismelium/images/lmu_messVide.png"
+                    src="<?= app_url('images/lmu_messVide.png') ?>"
                     id="messagerie_vide"
                     alt="Logo Le Mans Université"
                 >

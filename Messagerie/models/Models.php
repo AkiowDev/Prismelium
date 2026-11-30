@@ -136,23 +136,29 @@ function recupererMessage($pdo, $idMessage, $idUtilisateur, $type_messages)
 
         WHERE messagerie.Id_Msg = :id
         AND (
-            (:type = 'brouillon' AND messagerie.Statut_Msg = 'brouillon')
+            (:draft_status_type = 'brouillon' AND messagerie.Statut_Msg = 'brouillon')
             OR
-            (:type IN ('recus', 'envoyes') AND messagerie.Statut_Msg = 'envoye')
+            (:sent_status_type IN ('recus', 'envoyes') AND messagerie.Statut_Msg = 'envoye')
         )
         AND (
-        (:type = 'recus' AND messagerie.Id_Destinataire = :utilisateur)
+        (:received_type = 'recus' AND messagerie.Id_Destinataire = :received_user)
         OR
-        (:type = 'envoyes' AND messagerie.Id_Expediteur = :utilisateur)
+        (:sent_type = 'envoyes' AND messagerie.Id_Expediteur = :sent_user)
         OR
-        (:type = 'brouillon' AND messagerie.Id_Expediteur = :utilisateur)
+        (:draft_type = 'brouillon' AND messagerie.Id_Expediteur = :draft_user)
         )
     ");
 
     $requete->execute([
         'id' => $idMessage,
-        'type' => $type_messages,
-        'utilisateur' => $idUtilisateur
+        'draft_status_type' => $type_messages,
+        'sent_status_type' => $type_messages,
+        'received_type' => $type_messages,
+        'received_user' => $idUtilisateur,
+        'sent_type' => $type_messages,
+        'sent_user' => $idUtilisateur,
+        'draft_type' => $type_messages,
+        'draft_user' => $idUtilisateur,
     ]);
 
     return $requete->fetch(PDO::FETCH_ASSOC);

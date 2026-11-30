@@ -1,5 +1,5 @@
 
-<link rel="stylesheet" href="rediger.css">
+<link rel="stylesheet" href="<?= app_url('Messagerie/rediger.css') ?>">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
 
     <title>Prismelium - Rédiger</title>
@@ -8,7 +8,7 @@
     <h2>Nouveau message</h2>
 
     <!-- Recherche du destinataire -->
-    <form action="rediger.php" method="POST">
+    <form action="<?= app_url('Messagerie/rediger.php') ?>" method="POST">
 
         <label for="mail_destinataire">
             Adresse mail du destinataire :
@@ -18,7 +18,7 @@
             type="text"
             id="mail_destinataire"
             name="mail_destinataire"
-            value="<?= htmlspecialchars($recherche ?? '') ?>"
+            value="<?= htmlspecialchars($recherche ?? '', ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>"
             placeholder="Saisir une adresse mail"
             required
         >
@@ -36,7 +36,7 @@
 
         <?php foreach ($utilisateurs as $utilisateur): ?>
 
-            <form action="rediger.php" method="POST">
+            <form action="<?= app_url('Messagerie/rediger.php') ?>" method="POST">
 
                 <input
                     type="hidden"
@@ -57,7 +57,7 @@
     <!-- Zone de rédaction -->
     <?php if (!empty($id_destinataire)): ?>
 
-        <form action="rediger.php" method="POST">
+        <form action="<?= app_url('Messagerie/rediger.php') ?>" method="POST">
 
             <input
                 type="hidden"
@@ -87,4 +87,5 @@
 
     <?php endif; ?>
 
+    <a href="<?= app_url('Messagerie/messagerie.php') ?>">Retour à la messagerie</a>
 </div>

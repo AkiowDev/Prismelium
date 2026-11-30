@@ -34,7 +34,7 @@ namespace {
             $file = __DIR__ . '/Connexion/connexionModel.php';
         } else {
             $relativeClass = substr($class, strlen($prefix));
-            $file = __DIR__ . '/Enseignant-Chercheur/' . str_replace('\\', '/', $relativeClass) . '.php';
+            $file = __DIR__ . '/Enseignant-chercheur/' . str_replace('\\', '/', $relativeClass) . '.php';
         }
 
         if (is_file($file)) {

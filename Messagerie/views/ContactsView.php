@@ -3,11 +3,11 @@
 /** @var array $recherche */
 
 ?>
-<link rel="stylesheet" href="messagerie.css">
+<link rel="stylesheet" href="<?= app_url('Messagerie/messagerie.css') ?>">
 
 <div class="contacts-container">
 
-    <form method="GET" action="contacts.php" class="recherche-contacts">
+    <form method="GET" action="<?= app_url('Messagerie/contacts.php') ?>" class="recherche-contacts">
         <input
             type="text"
             name="recherche"

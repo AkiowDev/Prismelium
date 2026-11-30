@@ -1,22 +1,15 @@
 
 <?php
+require_once __DIR__ . '/load_database.php';
+require_once __DIR__ . '/models/Models.php';
 
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
-
-if (!isset($_SESSION['user_id'])) {
-    header('Location: /Prismelium/Connexion/connexionView.php');
+$idUtilisateur = filter_var($_SESSION['user_id'] ?? null, FILTER_VALIDATE_INT);
+if ($idUtilisateur === false || $idUtilisateur < 1) {
+    header('Location: ' . app_url('index.php?page=connexion'));
     exit;
 }
 
-require_once __DIR__ . '/load_database.php';
-
-require_once __DIR__ . '/models/Models.php';
-
-
-$idDestinataire = $_SESSION['user_id'];
-$idUtilisateur = $_SESSION['user_id'];
+$idDestinataire = $idUtilisateur;
 
 // Initialisation des variables
 $messages = [];
@@ -41,7 +34,7 @@ if ($idMessage !== false && $idMessage !== null && $idMessage > 0) {
     $message_selectionne = recupererMessage(
         $pdo,
         $idMessage,
-        $_SESSION['user_id'],
+        $idUtilisateur,
         $type_messages
     );
 
@@ -59,11 +52,11 @@ if ($idMessage !== false && $idMessage !== null && $idMessage > 0) {
 
     // Récupérer la liste des messages
     if ($type_messages === 'envoyes') {
-        $messages = recupererMessagesEnvoyes($pdo, $_SESSION['user_id']);
+        $messages = recupererMessagesEnvoyes($pdo, $idUtilisateur);
     } else if ($type_messages === 'recus'){
-        $messages = recupererMessages($pdo, $_SESSION['user_id']);
+        $messages = recupererMessages($pdo, $idUtilisateur);
     } else if ($type_messages === 'brouillon'){
-        $messages = recupererBrouillons($pdo, $_SESSION['user_id']);
+        $messages = recupererBrouillons($pdo, $idUtilisateur);
     } 
 
 // Affichage de la vue

@@ -2,13 +2,13 @@
 <?php
 
 require_once __DIR__ . '/load_database.php';
-
-// Chargement du modèle
 require_once __DIR__ . '/models/Models.php';
 
-session_start();
-
-$idExpediteur = $_SESSION['user_id'];
+$idExpediteur = filter_var($_SESSION['user_id'] ?? null, FILTER_VALIDATE_INT);
+if ($idExpediteur === false || $idExpediteur < 1) {
+    header('Location: ' . app_url('index.php?page=connexion'));
+    exit;
+}
 
 $recherche = '';
 $utilisateurs = [];
@@ -74,7 +74,7 @@ if(isset($_POST['envoyer'])) {
         $contenu = '';
     }
 
-    header('Location: messagerie.php');
+    header('Location: ' . app_url('Messagerie/messagerie.php'));
     exit;
 }
 
@@ -102,7 +102,7 @@ if(isset($_POST['brouillon'])) {
         $contenu = '';
     }
 
-    header('Location: messagerie.php');
+    header('Location: ' . app_url('Messagerie/messagerie.php'));
     exit;
 }
 
