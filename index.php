@@ -33,15 +33,12 @@ switch ($page) {
     case 'planning':
         (new \Prismelium\Controllers\GestionPlanningControleur())->index();
         break;
-    case 'parametres':
-        (new \Prismelium\Controllers\ParametresControleur())->index();
-        break;
     case 'retributions':
         (new \Prismelium\Controllers\GestionRetributionsControleur())->index();
         break;
     default:
         http_response_code(404);
-        echo \lang_text('Page introuvable.');
+        echo 'Page introuvable.';
 }
 ?>
 

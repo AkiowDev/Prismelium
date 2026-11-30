@@ -11,11 +11,11 @@
         <input
             type="text"
             name="recherche"
-            placeholder="<?= lang_text('Rechercher un nom, prénom ou e-mail...') ?>"
+            placeholder="Rechercher un nom, prénom ou e-mail..."
             value="<?= htmlspecialchars($recherche, ENT_QUOTES, 'UTF-8') ?>"
         >
 
-        <button type="submit"><?= lang_text('Rechercher') ?></button>
+        <button type="submit">Rechercher</button>
     </form>
 
     <div class="liste-contacts">
@@ -48,7 +48,7 @@
 
         <?php else: ?>
 
-            <p><?= lang_text('Aucun contact trouvé.') ?></p>
+            <p>Aucun contact trouvé.</p>
 
         <?php endif; ?>
 

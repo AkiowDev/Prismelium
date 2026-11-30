@@ -3,7 +3,6 @@ declare(strict_types=1);
 
 namespace {
     require_once __DIR__ . '/load_database.php';
-    require_once __DIR__ . '/language.php';
 
     if (session_status() !== PHP_SESSION_ACTIVE) {
         session_start();
@@ -120,11 +119,8 @@ namespace Prismelium {
 
             if ((int) $user['Id_Role'] !== 1 || empty($user['Id_Equipe'])) {
                 http_response_code(403);
-                exit(\lang_text('Cette page est réservée aux enseignants-chercheurs associés à une équipe.'));
+                exit('Cette page est réservée aux enseignants-chercheurs associés à une équipe.');
             }
-
-            $_SESSION['theme_mode'] = $user['Mode_User'] === 'Sombre' ? 'Sombre' : 'Clair';
-            $_SESSION['language_code'] = $user['Lang_Interface_User'] === 'EN' ? 'EN' : 'FR';
 
             return $user;
         }

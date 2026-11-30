@@ -7,16 +7,15 @@
 ?>
 
 <!DOCTYPE html>
-<html lang="<?= language_code() === 'EN' ? 'en' : 'fr' ?>" data-theme="<?= ($_SESSION['theme_mode'] ?? 'Clair') === 'Sombre' ? 'dark' : 'light' ?>">
+<html lang="fr">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="<?= app_url('Messagerie/messagerie.css') ?>">
-    <link rel="stylesheet" href="<?= app_url('Enseignant-chercheur/css/stylesThemeDesktop.css?v=7') ?>">
 
-    <title><?= lang_text('Prismelium - Messagerie') ?></title>
+    <title>Prismelium - Messagerie</title>
 </head>
 
 <body class="body_messagerie">
@@ -29,7 +28,7 @@
             <img
                 src="<?= app_url('images/university-logo.png') ?>"
                 id="logo"
-                alt="<?= lang_text('Logo Le Mans Université') ?>"
+                alt="Logo Le Mans Université"
             >
         </div>
 
@@ -39,28 +38,28 @@
                 <span class="icon">
                     <img src="<?= app_url('images/rediger.png') ?>" alt="">
                 </span>
-                <span><?= lang_text('Rédiger') ?></span>
+                <span>Rédiger</span>
             </a>
 
             <a href="<?= app_url('Messagerie/contacts.php') ?>" class="menu-item">
                 <span class="icon">
                     <img src="<?= app_url('images/contacts.png') ?>" alt="">
                 </span>
-                <span><?= lang_text('Contacts') ?></span>
+                <span>Contacts</span>
             </a>
 
-            <a href="<?= app_url('index.php?page=parametres') ?>" class="menu-item">
+            <a href="#" class="menu-item">
                 <span class="icon">
                     <img src="<?= app_url('images/parametres.png') ?>" alt="">
                 </span>
-                <span><?= lang_text('Paramètres') ?></span>
+                <span>Paramètres</span>
             </a>
 
             <a href="<?= app_url('Messagerie/Deconnexion.php') ?>" class="menu-item">
                 <span class="icon">
                     <img src="<?= app_url('images/Deconnexion.png') ?>" alt="">
                 </span>
-                <span><?= lang_text('Deconnexion') ?></span>
+                <span>Deconnexion</span>
             </a>
 
         </nav>
@@ -83,7 +82,7 @@
                 <span class="icon">
                     <img src="<?= app_url('images/reception.png') ?>" alt="">
                 </span>
-                <span><?= lang_text('Boîte de réception') ?></span>
+                <span>Boîte de réception</span>
             </a>
 
             <a href="<?= app_url('Messagerie/messagerie.php?type=brouillon') ?>"
@@ -91,7 +90,7 @@
                 <span class="icon">
                     <img src="<?= app_url('images/brouillon.png') ?>" alt="">
                 </span>
-                <span><?= lang_text('Brouillons') ?></span>
+                <span>Brouillons</span>
             </a>
 
             <a href="<?= app_url('Messagerie/messagerie.php?type=envoyes') ?>"
@@ -99,7 +98,7 @@
                 <span class="icon">
                     <img src="<?= app_url('images/envoyes.png') ?>" alt="">
                 </span>
-                <span><?= lang_text('Envoyés') ?></span>
+                <span>Envoyés</span>
             </a>
 
 
@@ -107,14 +106,14 @@
                 <span class="icon">
                     <img src="<?= app_url('images/pourriel.png') ?>" alt="">
                 </span>
-                <span><?= lang_text('Pourriels') ?></span>
+                <span>Pourriels</span>
             </div>
 
             <div class="dossier">
                 <span class="icon">
                     <img src="<?= app_url('images/corbeille.png') ?>" alt="">
                 </span>
-                <span><?= lang_text('Corbeille') ?></span>
+                <span>Corbeille</span>
             </div>
 
         </div>
@@ -187,13 +186,13 @@
             <h2>
                 <?php
                 if (($page ?? '') === 'contacts') {
-                    echo lang_text('Contacts');
+                    echo 'Contacts';
                 } elseif ($type_messages === 'envoyes') {
-                    echo lang_text('Messages envoyés');
+                    echo 'Messages envoyés';
                 } elseif ($type_messages === 'brouillon') {
-                    echo lang_text('Brouillons');
+                    echo 'Brouillons';
                 } else {
-                    echo lang_text('Boîte de réception');
+                    echo 'Boîte de réception';
                 }
                 ?>
             </h2>
@@ -213,7 +212,7 @@
 
                 <p>
                     <strong>
-                        <?= lang_text('De :') ?>
+                        De :
                         <?= htmlspecialchars(
                             $message_selectionne['Nom_Expediteur'] . ' ' . $message_selectionne['Prenom_Expediteur'],
                             ENT_QUOTES,
@@ -232,7 +231,7 @@
 
                 <p>
                     <strong>
-                        <?= lang_text('À :') ?>
+                        À :
                         <?= htmlspecialchars(
                             $message_selectionne['Nom_Destinataire'] . ' ' . $message_selectionne['Prenom_Destinataire'],
                             ENT_QUOTES,
@@ -259,7 +258,7 @@
                 <img
                     src="<?= app_url('images/lmu_messVide.png') ?>"
                     id="messagerie_vide"
-                    alt="<?= lang_text('Logo Le Mans Université') ?>"
+                    alt="Logo Le Mans Université"
                 >
             </div>
 

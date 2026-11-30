@@ -2,7 +2,6 @@
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
-require_once __DIR__ . '/../../language.php';
 require_once __DIR__ . '/../../Connexion/connexionModel.php';
 
 //Récupérer les informations de l'utilisateur connecté pour les afficher
@@ -47,7 +46,7 @@ $planningDays = [];
 $currentDay = clone $date;
 
 for ($i = 0; $i < 6; $i++) {
-    $planningDays[] = $currentDay->format(language_code() === 'EN' ? 'm/d/Y' : 'd/m/Y');
+    $planningDays[] = $currentDay->format('d/m/Y');
     $currentDay->modify('+1 day');
 }
 
