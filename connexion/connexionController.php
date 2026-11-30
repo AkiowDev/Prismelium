@@ -26,10 +26,6 @@ final class ConnexionController extends \Prismelium\Controleur
                     $_SESSION['user_id'] = $user['Id_User'];
                     $_SESSION['user_mail'] = $user['Mail_User'];
                     $_SESSION['user_role'] = $user['Id_Role'];
-                    $_SESSION['theme_mode'] = ($user['Mode_User'] ?? 'Clair') === 'Sombre'
-                        ? 'Sombre'
-                        : 'Clair';
-                    $_SESSION['language_code'] = ($user['Lang_Interface_User'] ?? 'FR') === 'EN' ? 'EN' : 'FR';
 
                     switch ((int) $user['Id_Role']) {
                         case 3:

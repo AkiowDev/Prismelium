@@ -5,7 +5,6 @@ const profileToggle = document.querySelector('#bouton-profil');
 const profileDetails = document.querySelector('#overlay-profil-detail');
 const consentList = document.querySelector('#overlay-documents');
 const emptyConsentMessage = document.querySelector('#overlay-documents-vides');
-const english = document.documentElement.lang === 'en';
 
 const profileFields = {
     userId: document.querySelector('#overlay-user-id'),
@@ -33,26 +32,18 @@ enrollmentCards.forEach(card => {
         profileFields.userId.value = enrollment.userId;
         profileFields.sessionId.value = enrollment.sessionId;
         profileFields.name.textContent = enrollment.name;
-        profileFields.age.textContent = Number.isInteger(enrollment.age)
-            ? english ? `${enrollment.age} years` : `${enrollment.age} ans`
-            : english ? 'Age unavailable' : 'Âge indisponible';
+        profileFields.age.textContent = enrollment.age;
         profileFields.email.textContent = enrollment.email;
         profileFields.email.href = `mailto:${enrollment.email}`;
         profileFields.experiment.textContent = enrollment.experiment;
         profileFields.session.textContent = enrollment.session;
-        profileFields.phone.textContent = enrollment.phone || (english ? 'Not provided' : 'Non renseigné');
-        profileFields.gender.textContent = enrollment.gender
-            ? english ? ({ Homme: 'Man', Femme: 'Woman' }[enrollment.gender] || enrollment.gender) : enrollment.gender
-            : english ? 'Not provided' : 'Non renseigné';
-        profileFields.language.textContent = enrollment.language
-            ? english
-                ? ({ Francais: 'French', Français: 'French', Anglais: 'English', FR: 'French', EN: 'English' }[enrollment.language] || enrollment.language)
-                : ({ Francais: 'Français' }[enrollment.language] || enrollment.language)
-            : english ? 'Not provided' : 'Non renseignée';
-        profileFields.description.textContent = enrollment.description || (english ? 'No description provided.' : 'Aucune description renseignée.');
+        profileFields.phone.textContent = enrollment.phone || 'Non renseigné';
+        profileFields.gender.textContent = enrollment.gender || 'Non renseigné';
+        profileFields.language.textContent = enrollment.language || 'Non renseignée';
+        profileFields.description.textContent = enrollment.description || 'Aucune description renseignée.';
         profileDetails.hidden = true;
         profileToggle.setAttribute('aria-expanded', 'false');
-        profileToggle.textContent = english ? 'View profile' : 'Voir profile';
+        profileToggle.textContent = 'Voir profile';
         clearConsentDocuments();
 
         enrollment.documents.forEach(document => {
@@ -91,12 +82,8 @@ decisionForm.addEventListener('submit', event => {
     const action = event.submitter ? event.submitter.value : '';
     const fullName = profileFields.name.textContent;
     const message = action === 'accept'
-        ? english
-            ? `Approve ${fullName}'s registration request?`
-            : `Valider la demande d’inscription de ${fullName} ?`
-        : english
-            ? `Decline ${fullName}'s registration request?`
-            : `Refuser la demande d’inscription de ${fullName} ?`;
+        ? `Valider la demande d’inscription de ${fullName} ?`
+        : `Refuser la demande d’inscription de ${fullName} ?`;
 
     if (!window.confirm(message)) {
         event.preventDefault();
