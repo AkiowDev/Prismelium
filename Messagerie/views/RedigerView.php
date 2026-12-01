@@ -1,6 +1,6 @@
 
 <link rel="stylesheet" href="<?= app_url('Messagerie/rediger.css') ?>">
-<link rel="stylesheet" href="<?= app_url('Enseignant-chercheur/css/stylesThemeDesktop.css?v=7') ?>">
+<link rel="stylesheet" href="<?= app_url('Enseignant-chercheur/css/stylesThemeDesktop.css?v=8') ?>">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
 
     <title><?= lang_text('Prismelium - Rédiger') ?></title>

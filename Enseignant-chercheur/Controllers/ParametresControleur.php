@@ -50,9 +50,9 @@ final class ParametresControleur extends Controleur
                     }
                 }
             } else {
-                if ((int) $user['Id_Role'] !== 1) {
+                if (!in_array((int) $user['Id_Role'], [1, 3], true)) {
                     http_response_code(403);
-                    $error = 'Le mode d’affichage est réservé aux enseignants-chercheurs.';
+                    $error = 'Le mode d’affichage n’est pas disponible pour ce compte.';
                     $this->render('parametres/liste', [
                         'themeMode' => $_SESSION['theme_mode'],
                         'languageCode' => $_SESSION['language_code'],
