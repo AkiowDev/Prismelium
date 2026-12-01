@@ -6,7 +6,7 @@
     <title><?= lang_text('Paramètres') ?> — Prismelium</title>
     <link rel="stylesheet" href="<?= app_url('Enseignant-chercheur/css/stylesGEDesktop.css?v=8') ?>">
     <link rel="stylesheet" href="<?= app_url('Enseignant-chercheur/css/stylesParametresDesktop.css?v=1') ?>">
-    <link rel="stylesheet" href="<?= app_url('Enseignant-chercheur/css/stylesThemeDesktop.css?v=7') ?>">
+    <link rel="stylesheet" href="<?= app_url('Enseignant-chercheur/css/stylesThemeDesktop.css?v=8') ?>">
 </head>
 <body>
     <div class="application">
@@ -54,11 +54,11 @@
                     </p>
                 <?php endif; ?>
 
-                <?php if ((int) ($_SESSION['user_role'] ?? 0) === 1): ?>
+                <?php if (in_array((int) ($_SESSION['user_role'] ?? 0), [1, 3], true)): ?>
                 <section class="parametres-section" aria-labelledby="titre-apparence">
                     <h2 id="titre-apparence"><?= lang_text('Apparence') ?></h2>
                     <p class="parametres-section__description">
-                        <?= lang_text('Choisissez le thème utilisé dans votre espace enseignant-chercheur.') ?>
+                        <?= lang_text('Choisissez le thème utilisé dans votre espace.') ?>
                     </p>
 
                     <form class="parametres-formulaire" method="post">

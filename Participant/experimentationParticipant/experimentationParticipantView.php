@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html lang="<?= language_code() === 'EN' ? 'en' : 'fr' ?>">
+<html lang="<?= language_code() === 'EN' ? 'en' : 'fr' ?>" data-theme="<?= ($_SESSION['theme_mode'] ?? 'Clair') === 'Sombre' ? 'dark' : 'light' ?>">
 <head>
     <meta charset="UTF-8">  
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= lang_text('Expérimentation — LIUM') ?></title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="experimentationParticipant.css">
+    <link rel="stylesheet" href="../../Enseignant-chercheur/css/stylesThemeDesktop.css?v=8">
 </head>
 <body>
     <div class="application">

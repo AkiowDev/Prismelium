@@ -9,6 +9,57 @@ html[data-theme="dark"] body {
     color: #e7eaf0;
 }
 
+html[data-theme="dark"] .main,
+html[data-theme="dark"] .contenu-principal,
+html[data-theme="dark"] .contenu-accueil {
+    background: #151a23;
+    color: #e7eaf0;
+}
+
+html[data-theme="dark"] .desc,
+html[data-theme="dark"] .periode,
+html[data-theme="dark"] .equipe,
+html[data-theme="dark"] .statut_insc,
+html[data-theme="dark"] .nom_user h2 {
+    color: #e7eaf0;
+}
+
+html[data-theme="dark"] .carte__visuel,
+html[data-theme="dark"] .carte-experience,
+html[data-theme="dark"] .carte-experience__intitule {
+    border-color: #3b4352;
+    background-color: #222936;
+    color: #e7eaf0;
+}
+
+html[data-theme="dark"] .recherche,
+html[data-theme="dark"] .recherche input,
+html[data-theme="dark"] .selection-experimentation select {
+    border-color: #4a5364;
+    background-color: #1c222d;
+    color: #f0f2f6;
+}
+
+html[data-theme="dark"] .recherche input::placeholder {
+    color: #aeb8c7;
+}
+
+html[data-theme="dark"] .etat-vide {
+    color: #e7eaf0;
+}
+
+html[data-theme="dark"] .jours-planning,
+html[data-theme="dark"] .grille-creneaux {
+    border-color: #566072;
+    background-color: #1c222d;
+    color: #e7eaf0;
+}
+
+html[data-theme="dark"] .jour {
+    border-color: #566072;
+    color: #c3cad5;
+}
+
 html[data-theme="dark"] .contenu-principal,
 html[data-theme="dark"] .menu-enseignant-chercheur__tableau,
 html[data-theme="dark"] .page-parametres {

@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="<?= language_code() === 'EN' ? 'en' : 'fr' ?>">
+<html lang="<?= language_code() === 'EN' ? 'en' : 'fr' ?>" data-theme="<?= ($_SESSION['theme_mode'] ?? 'Clair') === 'Sombre' ? 'dark' : 'light' ?>">
 <head>
     <meta charset="UTF-8">
     <title><?= lang_text('Planning - LIUM') ?></title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="planningParticipant.css">
+    <link rel="stylesheet" href="../../Enseignant-chercheur/css/stylesThemeDesktop.css?v=8">
 </head>
 <body>
 
