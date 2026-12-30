@@ -30,53 +30,6 @@ body {
     height: 1px;
 }
 
-.tableau-experience__actions {
-    display: flex;
-    height: 37px;
-    align-items: center;
-    margin-top: 13px;
-}
-
-.tableau-experience__action {
-    display: grid;
-    height: 37px;
-    place-items: center;
-    padding: 0 8px;
-    border: 0;
-    border-radius: 50px;
-    background: #2a3f83;
-    box-shadow: 0 4px 8px 4px rgb(0 0 0 / 20%);
-    color: #fff;
-    cursor: default;
-    font-family: Poppins, Inter, Arial, sans-serif;
-    font-size: 15px;
-    font-weight: 700;
-    opacity: 1;
-}
-
-.tableau-experience__action:nth-child(1) {
-    width: 170px;
-    margin-right: 7px;
-}
-
-.tableau-experience__action:nth-child(2) {
-    width: 172px;
-    margin-right: 13px;
-}
-
-html[lang="en"] .tableau-experience__action:nth-child(2) {
-    font-size: 14px;
-    white-space: nowrap;
-}
-
-.tableau-experience__action:nth-child(3) {
-    width: 170px;
-}
-
-.tableau-experience__actions + .tableau-experience__separateur {
-    margin-top: 13px;
-}
-
 .informations-experience {
     width: 1126px;
     margin-top: 9px;
