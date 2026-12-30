@@ -2,6 +2,6 @@
     <p class="mention-special__credit">&lt;&lt;Projet SAE pour IUT Laval&gt;&gt; - Adrian Soska - Mathéo - Anouar</p>
     <div class="mention-special__details">
         <span>le Mans Université</span>
-        <span>Mentions légales</span>
+        <a href="<?= app_url('index.php?page=mentions-legales') ?>"><?= lang_text('Mentions légales') ?></a>
     </div>
 </footer>

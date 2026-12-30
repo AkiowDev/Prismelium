@@ -36,6 +36,9 @@ switch ($page) {
     case 'parametres':
         (new \Prismelium\Controllers\ParametresControleur())->index();
         break;
+    case 'mentions-legales':
+        (new \Prismelium\Controllers\MentionsLegalesControleur())->index();
+        break;
     case 'retributions':
         (new \Prismelium\Controllers\GestionRetributionsControleur())->index();
         break;
