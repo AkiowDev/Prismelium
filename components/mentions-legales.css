@@ -1,0 +1,88 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap");
+
+.mentions-legales-page {
+    display: flex;
+    min-width: 320px;
+    min-height: 100vh;
+    flex-direction: column;
+    margin: 0;
+    background: #fff;
+    color: #17213a;
+    font-family: Poppins, Inter, Arial, sans-serif;
+}
+
+.mentions-legales {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 620px;
+    flex: 1;
+    margin: 0 auto;
+    padding: 12px 24px 48px;
+}
+
+.mentions-legales h1 {
+    margin: 0 0 28px;
+    color: #d4451b;
+    font-size: clamp(32px, 4vw, 42px);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.mentions-legales section {
+    margin: 0 0 26px;
+}
+
+.mentions-legales h2 {
+    margin: 0 0 6px;
+    color: #d4451b;
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.mentions-legales p,
+.mentions-legales address {
+    margin: 0;
+    font-size: 15px;
+    font-style: normal;
+    line-height: 1.6;
+}
+
+.mentions-legales p + p {
+    margin-top: 4px;
+}
+
+.mentions-legales address span {
+    display: block;
+}
+
+.mentions-legales a {
+    color: #d4451b;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    overflow-wrap: anywhere;
+}
+
+.mentions-legales a:focus-visible {
+    outline: 2px solid #d4451b;
+    outline-offset: 3px;
+}
+
+html[data-theme="dark"] .mentions-legales-page {
+    background: #151a23;
+    color: #e7eaf0;
+}
+
+@media (max-width: 640px) {
+    .mentions-legales {
+        padding: 20px 20px 36px;
+    }
+
+    .mentions-legales h1 {
+        margin-bottom: 24px;
+    }
+
+    .mentions-legales section {
+        margin-bottom: 22px;
+    }
+}
