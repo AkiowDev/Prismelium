@@ -43,12 +43,6 @@ $additionalResources = array_slice($resources, 8);
                         <h1><?= lang_text('Tableau de bord') ?></h1>
                     </div>
                     <img class="tableau-experience__separateur" src="<?= app_url('images/dashboard-divider.svg') ?>" alt="" aria-hidden="true">
-                    <div class="tableau-experience__actions" aria-label="<?= lang_text('Actions sur l’expérimentation') ?>">
-                        <button class="tableau-experience__action" type="button" disabled><?= lang_text('signaler incident') ?></button>
-                        <button class="tableau-experience__action" type="button" disabled><?= lang_text('signaler annulation') ?></button>
-                        <button class="tableau-experience__action" type="button" disabled><?= lang_text('Communiquer') ?></button>
-                    </div>
-                    <img class="tableau-experience__separateur" src="<?= app_url('images/dashboard-divider.svg') ?>" alt="" aria-hidden="true">
                 </header>
 
                 <section class="informations-experience" aria-labelledby="titre-experience">
