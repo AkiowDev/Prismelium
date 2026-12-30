@@ -25,7 +25,7 @@ $weekdayNames = [
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= lang_text('Gestion du planning — Bureau') ?></title>
-    <link rel="stylesheet" href="<?= app_url('Enseignant-chercheur/css/stylesGEDesktop.css?v=8') ?>">
+    <link rel="stylesheet" href="<?= app_url('Enseignant-chercheur/css/stylesGEDesktop.css?v=9') ?>">
     <link rel="stylesheet" href="<?= app_url('Enseignant-chercheur/css/stylesGestionPlanningDesktop.css?v=5') ?>">
     <link rel="stylesheet" href="<?= app_url('components/mention-special.css?v=1') ?>">
 </head>

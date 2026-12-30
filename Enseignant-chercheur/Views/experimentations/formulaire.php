@@ -14,7 +14,7 @@ $customRestrictionValues = is_array($formData['restriction_personnalisee'] ?? nu
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= lang_text($isEditing ? 'Modifier une expérimentation' : 'Créer une expérimentation') ?></title>
-    <link rel="stylesheet" href="<?= app_url('Enseignant-chercheur/css/stylesGEDesktop.css?v=8') ?>">
+    <link rel="stylesheet" href="<?= app_url('Enseignant-chercheur/css/stylesGEDesktop.css?v=9') ?>">
     <link rel="stylesheet" href="<?= app_url('Enseignant-chercheur/css/stylesCreerExperimentationDesktop.css?v=7') ?>">
     <link rel="stylesheet" href="<?= app_url('components/mention-special.css?v=1') ?>">
 </head>
