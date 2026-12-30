@@ -46,6 +46,51 @@
     background: #f8f8f8;
 }
 
+.parametres-profil-champs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.parametres-profil-champs label {
+    display: grid;
+    gap: 7px;
+    color: #282f63;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.parametres-profil-champs input,
+.parametres-profil-champs select {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 42px;
+    padding: 8px 10px;
+    border: 1px solid #b9bfcb;
+    border-radius: 6px;
+    background: #fff;
+    color: #222;
+    font: inherit;
+    font-weight: 400;
+}
+
+.parametres-profil-champs input:focus-visible,
+.parametres-profil-champs select:focus-visible {
+    outline: 3px solid #0073c5;
+    outline-offset: 2px;
+}
+
+.parametres-profil-champs--mot-de-passe {
+    margin-top: 20px;
+}
+
+.parametres-note {
+    margin: 12px 0 0;
+    color: #555;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
 .parametres-themes {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -143,8 +188,27 @@
     outline-offset: 3px;
 }
 
+html[data-theme="dark"] .parametres-profil-champs label {
+    color: #e7eaf0;
+}
+
+html[data-theme="dark"] .parametres-profil-champs input,
+html[data-theme="dark"] .parametres-profil-champs select {
+    border-color: #4a5364;
+    background: #1c222d;
+    color: #f0f2f6;
+}
+
+html[data-theme="dark"] .parametres-note {
+    color: #c3cad5;
+}
+
 @media (max-width: 900px) {
     .parametres-themes {
+        grid-template-columns: 1fr;
+    }
+
+    .parametres-profil-champs {
         grid-template-columns: 1fr;
     }
 }

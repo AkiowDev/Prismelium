@@ -19,8 +19,10 @@ final class ConnexionController extends \Prismelium\Controleur
                 $error = 'Veuillez remplir tous les champs.';
             } else {
                 $user = (new ConnexionModel())->get_user_by_mail($email);
+                $passwordIsValid = $user !== null
+                    && password_verify($password, (string) $user['Mdp_User']);
 
-                if ($user && hash_equals((string) $user['Mdp_User'], $password)) {
+                if ($user && $passwordIsValid) {
                     session_regenerate_id(true);
 
                     $_SESSION['user_id'] = $user['Id_User'];

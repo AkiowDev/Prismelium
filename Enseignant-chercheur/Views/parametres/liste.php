@@ -1,3 +1,10 @@
+<?php
+$escape = static fn (mixed $value): string => htmlspecialchars(
+    is_scalar($value) ? (string) $value : '',
+    ENT_QUOTES | ENT_SUBSTITUTE,
+    'UTF-8'
+);
+?>
 <!DOCTYPE html>
 <html lang="<?= language_code() === 'EN' ? 'en' : 'fr' ?>" data-theme="<?= ($_SESSION['theme_mode'] ?? 'Clair') === 'Sombre' ? 'dark' : 'light' ?>">
 <head>
@@ -5,7 +12,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= lang_text('Paramètres') ?> — Prismelium</title>
     <link rel="stylesheet" href="<?= app_url('Enseignant-chercheur/css/stylesGEDesktop.css?v=9') ?>">
-    <link rel="stylesheet" href="<?= app_url('Enseignant-chercheur/css/stylesParametresDesktop.css?v=1') ?>">
+    <link rel="stylesheet" href="<?= app_url('Enseignant-chercheur/css/stylesParametresDesktop.css?v=2') ?>">
     <link rel="stylesheet" href="<?= app_url('Enseignant-chercheur/css/stylesThemeDesktop.css?v=8') ?>">
     <link rel="stylesheet" href="<?= app_url('components/mention-special.css?v=1') ?>">
 </head>
@@ -47,13 +54,120 @@
                     <p class="parametres-message parametres-message--erreur" role="alert">
                         <?= lang_text($actionError) ?>
                     </p>
-                <?php elseif (in_array($notice, ['saved', 'language_saved'], true)): ?>
+                <?php elseif (in_array($notice, ['saved', 'language_saved', 'account_saved'], true)): ?>
                     <p class="parametres-message parametres-message--succes" role="status">
-                        <?= $notice === 'language_saved'
-                            ? lang_text('Votre langue a été enregistrée.')
-                            : lang_text('Votre préférence d’affichage a été enregistrée.') ?>
+                        <?php if ($notice === 'language_saved'): ?>
+                            <?= lang_text('Votre langue a été enregistrée.') ?>
+                        <?php elseif ($notice === 'account_saved'): ?>
+                            <?= lang_text('Le profil a été mis à jour.') ?>
+                        <?php else: ?>
+                            <?= lang_text('Votre préférence d’affichage a été enregistrée.') ?>
+                        <?php endif; ?>
                     </p>
                 <?php endif; ?>
+
+                <section class="parametres-section" aria-labelledby="titre-profil-utilisateur">
+                    <h2 id="titre-profil-utilisateur"><?= lang_text('Profil utilisateur') ?></h2>
+                    <p class="parametres-section__description">
+                        <?= lang_text('Modifiez les informations de votre compte. Le nom affiché est composé du prénom et du nom.') ?>
+                    </p>
+                    <form class="parametres-formulaire" method="post">
+                        <input type="hidden" name="csrf_token" value="<?= $escape($csrfToken) ?>">
+                        <input type="hidden" name="account_profile" value="1">
+
+                        <div class="parametres-profil-champs">
+                            <label>
+                                <span><?= lang_text('Adresse e-mail') ?></span>
+                                <input
+                                    type="email"
+                                    name="account_email"
+                                    value="<?= $escape($profileValues['email']) ?>"
+                                    maxlength="100"
+                                    autocomplete="email"
+                                    required
+                                >
+                            </label>
+                            <label>
+                                <span><?= lang_text('Prénom') ?></span>
+                                <input
+                                    type="text"
+                                    name="first_name"
+                                    value="<?= $escape($profileValues['firstName']) ?>"
+                                    maxlength="50"
+                                    autocomplete="given-name"
+                                    required
+                                >
+                            </label>
+                            <label>
+                                <span><?= lang_text('Nom') ?></span>
+                                <input
+                                    type="text"
+                                    name="last_name"
+                                    value="<?= $escape($profileValues['lastName']) ?>"
+                                    maxlength="50"
+                                    autocomplete="family-name"
+                                    required
+                                >
+                            </label>
+                            <label>
+                                <span><?= lang_text('Rôle') ?></span>
+                                <select name="role_id" required>
+                                    <?php foreach ($roles as $role): ?>
+                                        <option
+                                            value="<?= (int) $role['Id_Role'] ?>"
+                                            <?= (int) $profileValues['roleId'] === (int) $role['Id_Role'] ? 'selected' : '' ?>
+                                        >
+                                            <?= lang_text((string) $role['Nom_Role']) ?>
+                                        </option>
+                                    <?php endforeach; ?>
+                                </select>
+                            </label>
+                            <label>
+                                <span><?= lang_text('Équipe') ?></span>
+                                <select name="team_id">
+                                    <option value=""><?= lang_text('Aucune équipe') ?></option>
+                                    <?php foreach ($teams as $team): ?>
+                                        <option
+                                            value="<?= (int) $team['Id_Equipe'] ?>"
+                                            <?= $profileValues['teamId'] === (int) $team['Id_Equipe'] ? 'selected' : '' ?>
+                                        >
+                                            <?= $escape($team['Nom_Equipe']) ?>
+                                        </option>
+                                    <?php endforeach; ?>
+                                </select>
+                            </label>
+                        </div>
+                        <p class="parametres-note">
+                            <?= lang_text('Les rôles 4 à 7 ne disposent pas encore d’un espace accessible après connexion.') ?>
+                        </p>
+
+                        <div class="parametres-profil-champs parametres-profil-champs--mot-de-passe">
+                            <label>
+                                <span><?= lang_text('Nouveau mot de passe') ?></span>
+                                <input
+                                    type="password"
+                                    name="new_password"
+                                    minlength="8"
+                                    maxlength="72"
+                                    autocomplete="new-password"
+                                >
+                            </label>
+                            <label>
+                                <span><?= lang_text('Confirmer le nouveau mot de passe') ?></span>
+                                <input
+                                    type="password"
+                                    name="password_confirmation"
+                                    maxlength="72"
+                                    autocomplete="new-password"
+                                >
+                            </label>
+                        </div>
+                        <p class="parametres-note">
+                            <?= lang_text('Laissez les deux champs vides pour conserver le mot de passe actuel.') ?>
+                        </p>
+                        <button class="parametres-bouton" type="submit"><?= lang_text('Enregistrer le profil') ?></button>
+                    </form>
+                </section>
 
                 <?php if (in_array((int) ($_SESSION['user_role'] ?? 0), [1, 3], true)): ?>
                 <section class="parametres-section" aria-labelledby="titre-apparence">

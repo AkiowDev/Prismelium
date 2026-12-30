@@ -67,24 +67,24 @@ INSERT INTO CONTRAINTE (Id_Contrainte, Nom_Contrainte, Desc_Contrainte) VALUES
 (10,'Sans lunettes','Le participant doit etre sans lunettes');
 
 INSERT INTO UTILISATEUR (Id_User, Nom_User, Prenom_User, Birth_User, Mail_User, Mdp_User, Tel_User, Desc_User, Genre_User, Lang_User, Mode_User, Date_Insc, Rgpd_User, Id_Equipe, Id_Role) VALUES
-(1,'Martin','Alice','1995-04-12','alice.martin@example.com','1234','0600000001','Administratrice du site','Femme','Francais','Clair','2025-01-10',1,1,1),
-(2,'Bernard','Lucas','1998-07-21','lucas.bernard@example.com','6789','0600000002','Gestion des experimentations','Homme','Francais','Sombre','2025-01-12',1,2,2),
-(3,'Petit','Emma','1992-02-05','emma.petit@example.com','0000','0600000003','Analyse des resultats','Femme','Francais','Clair','2025-01-15',1,6,3),
-(4,'Robert','Hugo','1990-11-18','hugo.robert@example.com','1111','0600000004','Developpeur plateforme','Homme','Francais','Sombre','2025-01-18',1,4,3),
-(5,'Richard','Lea','2000-06-09','lea.richard@example.com','2222','0600000005','Participante reguliere','Femme','Francais','Clair','2025-01-20',0,3,3),
-(6,'Durand','Nathan','1989-09-30','nathan.durand@example.com','3333','0600000006','Chercheur partenaire','Homme','Francais','Clair','2025-01-22',1,9,2),
-(7,'Dubois','Ines','1997-03-14','ines.dubois@example.com','4444','0600000007','Moderatrice','Femme','Francais','Sombre','2025-01-25',1,8,4),
-(8,'Moreau','Adam','1994-12-01','adam.moreau@example.com','5555','0600000008','Participant premium','Homme','Francais','Clair','2025-01-28',1,3,5),
-(9,'Laurent','Jade','1996-05-25','jade.laurent@example.com','6666','0600000009','Support participants','Femme','Francais','Clair','2025-02-01',1,9,4),
-(10,'Simon','Louis','1993-08-16','louis.simon@example.com','7777','0600000010','Participant','Homme','Francais','Sombre','2025-02-03',1,3,1),
-(11,'Michel','Manon','1991-01-07','manon.michel@example.com','8888','0600000011','Responsable RGPD','Femme','Francais','Clair','2025-02-05',1,10,1),
-(12,'Garcia','Paul','1999-10-22','paul.garcia@example.com','9999','0600000012','Participant','Homme','Francais','Sombre','2025-02-08',0,3,6),
-(13,'David','Camille','1995-06-11','camille.david@example.com','4321','0600000013','Chercheuse UX','Femme','Francais','Clair','2025-02-10',1,7,3),
-(14,'Bertrand','Noah','2001-02-27','noah.bertrand@example.com','9876','0600000014','Participant','Homme','Francais','Sombre','2025-02-12',1,3,6),
-(15,'Roux','Sarah','1997-04-19','sarah.roux@example.com','1379','0600000015','Participant premium','Femme','Francais','Clair','2025-02-15',0,3,3),
-(16,'Rousseau','Matheo','2007-10-20','matheo.rousseau1@example.com','cemoi','0606060606','Owner','Homme','Francais','Clair','2025-09-01', 1,1,1),
-(17,'Rousseau','Matheo','2007-10-20','matheo.rousseau2@example.com','cemoi','0606060606','Owner','Homme','Francais','Clair','2025-09-01', 1,1,2),
-(18,'Rousseau','Matheo','2007-10-20','matheo.rousseau3@example.com','cemoi','0606060606','Owner','Homme','Francais','Clair','2025-09-01', 1,1,3);
+(1,'Martin','Alice','1995-04-12','alice.martin@example.com','$2y$10$cCe19cSuLHIE32AFRxITFuKiDmQMepMW4pck0K9qCdzhkm2AG.xq2','0600000001','Administratrice du site','Femme','Francais','Clair','2025-01-10',1,1,1),
+(2,'Bernard','Lucas','1998-07-21','lucas.bernard@example.com','$2y$10$iwCPhPvh1eSlhWpOMUZw5eADgJwstnfkoG7mS7/KqzOb2IjLnGPga','0600000002','Gestion des experimentations','Homme','Francais','Sombre','2025-01-12',1,2,2),
+(3,'Petit','Emma','1992-02-05','emma.petit@example.com','$2y$10$YoeLGV/WgX.0MmYONNYEs.FZoDIiC/0TOnTIbMDgYcuCI/i4kxt..','0600000003','Analyse des resultats','Femme','Francais','Clair','2025-01-15',1,6,3),
+(4,'Robert','Hugo','1990-11-18','hugo.robert@example.com','$2y$10$XaLhQO2Evp18Zt5T./NHleZ7JGBM.GUgBgu11SYr4aLfdxu2ZGc/y','0600000004','Developpeur plateforme','Homme','Francais','Sombre','2025-01-18',1,4,3),
+(5,'Richard','Lea','2000-06-09','lea.richard@example.com','$2y$10$X.CWhb6r21fKiO8GqjTxe.2GRvFHG4GKxWRBXlTC7xXabYOArBWcS','0600000005','Participante reguliere','Femme','Francais','Clair','2025-01-20',0,3,3),
+(6,'Durand','Nathan','1989-09-30','nathan.durand@example.com','$2y$10$VGKhc5/O/DRdH630nJzTPePqNcIDux10VUrXwnEGd4EC.67QN/562','0600000006','Chercheur partenaire','Homme','Francais','Clair','2025-01-22',1,9,2),
+(7,'Dubois','Ines','1997-03-14','ines.dubois@example.com','$2y$10$6zEzk5KFmA6KKvblnv0fjOV89xgzPBwSPNy1ApgNxwHvtWWGT6ZVC','0600000007','Moderatrice','Femme','Francais','Sombre','2025-01-25',1,8,4),
+(8,'Moreau','Adam','1994-12-01','adam.moreau@example.com','$2y$10$nVtJ/VLLnbNeXZfXHMauRuM86kLbDZMJYRqj3IT23jx2Z7wu/tfLa','0600000008','Participant premium','Homme','Francais','Clair','2025-01-28',1,3,5),
+(9,'Laurent','Jade','1996-05-25','jade.laurent@example.com','$2y$10$xKPWCMPnJzyzcrv1z2r0j.QINVcQhryXo18wYZMlm7.SCR2Zehs1K','0600000009','Support participants','Femme','Francais','Clair','2025-02-01',1,9,4),
+(10,'Simon','Louis','1993-08-16','louis.simon@example.com','$2y$10$sT8SCFUiau.hRSCPjFG73u4yqCNEV0xL.mb95P0/PgKkMYLMa1cOS','0600000010','Participant','Homme','Francais','Sombre','2025-02-03',1,3,1),
+(11,'Michel','Manon','1991-01-07','manon.michel@example.com','$2y$10$uDh1QUDbQOAPvY6.FYkHzemZHk1qs.qQgFZ7cfE67CXV3oCk9klAG','0600000011','Responsable RGPD','Femme','Francais','Clair','2025-02-05',1,10,1),
+(12,'Garcia','Paul','1999-10-22','paul.garcia@example.com','$2y$10$ezLxCrKLdtgkaTwPoxlT4ubw1Srh9.2fmkLWRGkPrrwcNOnFfRW8i','0600000012','Participant','Homme','Francais','Sombre','2025-02-08',0,3,6),
+(13,'David','Camille','1995-06-11','camille.david@example.com','$2y$10$IOl6s.Uc6mB8Er6SBb10Z.wFiCwURFDSx.kiLRCkyW25kEcVX/UoO','0600000013','Chercheuse UX','Femme','Francais','Clair','2025-02-10',1,7,3),
+(14,'Bertrand','Noah','2001-02-27','noah.bertrand@example.com','$2y$10$vDummxxOC4l.UwNQ2kFDL.0c4v4z8d1anVSnnmaFl/br0QvQyCLWS','0600000014','Participant','Homme','Francais','Sombre','2025-02-12',1,3,6),
+(15,'Roux','Sarah','1997-04-19','sarah.roux@example.com','$2y$10$NpBEnvzrzliw34f0jqkE8eT2qT/.6T5PLDNOmWQtUAWQYYBmLOSDe','0600000015','Participant premium','Femme','Francais','Clair','2025-02-15',0,3,3),
+(16,'Rousseau','Matheo','2007-10-20','matheo.rousseau1@example.com','$2y$10$IrTu8ptxQuGb0n8jnx7i5.utlsesJyDgZatgoaAJ2EEy1J4Rfx8di','0606060606','Owner','Homme','Francais','Clair','2025-09-01', 1,1,1),
+(17,'Rousseau','Matheo','2007-10-20','matheo.rousseau2@example.com','$2y$10$asdY4EozEKFYyNG.fNVVmuwh7zFKvjgFkZXV1p63UXg5aTXJkcKlO','0606060606','Owner','Homme','Francais','Clair','2025-09-01', 1,1,2),
+(18,'Rousseau','Matheo','2007-10-20','matheo.rousseau3@example.com','$2y$10$V1FQ3cUdbk68UM/Lp6dZyucULQoj4eKt.E0ZPZYzxXYQFqmyAZWeS','0606060606','Owner','Homme','Francais','Clair','2025-09-01', 1,1,3);
 
 INSERT INTO EXPERIMENTATION (Id_Exp, Nom_Exp, Desc_Exp, Date_Debut_Exp, Date_Fin_Exp, Statut_Exp, Type_Retribution, Montant_Retribution, Duree_Exp_Min, Nb_Sessions_Prevues, Id_Equipe) VALUES
 (1,'Test interface web','Evaluation de navigation et ergonomie web','2025-03-01 09:00:00','2025-03-31 18:00:00','Terminee','Bon cadeau',10,30,2,3),
