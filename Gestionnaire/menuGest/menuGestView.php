@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="menuGest.css">
+    <link rel="stylesheet" href="menuGest.css?v=2">
     <link rel="stylesheet" href="../../components/mention-special.css?v=1">
     <title><?= lang_text('Prismelium - Gestionnaire') ?></title>
 </head>
@@ -19,9 +19,9 @@
         </a>
 
         <nav class="barre-laterale__navigation" aria-label="<?= lang_text('Navigation principale') ?>">
-            <a href="#"><?= lang_text('Liste des ressources') ?></a>
-            <a href="#"><?= lang_text('Expérimentations') ?></a>
-            <a href="#"><?= lang_text('Gestion Planning') ?></a>
+            <a href="../views/ressources.php"><?= lang_text('Liste des ressources') ?></a>
+            <a href="../views/experimentations.php"><?= lang_text('Expérimentations') ?></a>
+            <a href="../views/planning.php"><?= lang_text('Gestion Planning') ?></a>
             <a href="http://localhost/Prismelium/Messagerie/messagerie.php"><?= lang_text('Messagerie') ?></a>
             <a href="../../index.php?page=parametres"><?= lang_text('Paramètres') ?></a>
         </nav>
@@ -82,7 +82,7 @@
                 </section>
                             
                 <div class="cartes-container">
-                    <a href="#" class="carte carte--planning">
+                    <a href="../views/planning.php" class="carte carte--planning">
                         <div class="carte__visuel">
                             <img src="../../images/planning.png" alt="<?= lang_text('Illustration Planning') ?>">
                         </div>
@@ -91,7 +91,7 @@
                         </div>
                     </a>
 
-                    <a href="#" class="carte carte--experimentation">
+                    <a href="../views/experimentation-detail.php" class="carte carte--experimentation">
                         <div class="carte__visuel">
                             <img src="../../images/experimentations.png" alt="<?= lang_text('Illustration Prochaine expérimentation') ?>">
                         </div>
