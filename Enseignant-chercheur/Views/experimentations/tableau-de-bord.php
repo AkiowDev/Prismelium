@@ -15,7 +15,7 @@ $additionalResources = array_slice($resources, 8);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= lang_text('Tableau de bord — {name}', ['name' => $experiment['Nom_Exp']]) ?></title>
-    <link rel="stylesheet" href="<?= app_url('Enseignant-chercheur/css/stylesGEDesktop.css?v=8') ?>">
+    <link rel="stylesheet" href="<?= app_url('Enseignant-chercheur/css/stylesGEDesktop.css?v=9') ?>">
     <link rel="stylesheet" href="<?= app_url('Enseignant-chercheur/css/stylesTableauExperimentationDesktop.css?v=3') ?>">
     <link rel="stylesheet" href="<?= app_url('components/mention-special.css?v=1') ?>">
 </head>
