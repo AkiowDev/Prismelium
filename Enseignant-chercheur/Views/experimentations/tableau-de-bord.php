@@ -17,6 +17,7 @@ $additionalResources = array_slice($resources, 8);
     <title><?= lang_text('Tableau de bord — {name}', ['name' => $experiment['Nom_Exp']]) ?></title>
     <link rel="stylesheet" href="<?= app_url('Enseignant-chercheur/css/stylesGEDesktop.css?v=8') ?>">
     <link rel="stylesheet" href="<?= app_url('Enseignant-chercheur/css/stylesTableauExperimentationDesktop.css?v=3') ?>">
+    <link rel="stylesheet" href="<?= app_url('components/mention-special.css?v=1') ?>">
 </head>
 <body>
     <div class="application">
@@ -150,5 +151,6 @@ $additionalResources = array_slice($resources, 8);
             </main>
         </div>
     </div>
+    <?php require dirname(__DIR__, 3) . '/components/mention-special.php'; ?>
 </body>
 </html>

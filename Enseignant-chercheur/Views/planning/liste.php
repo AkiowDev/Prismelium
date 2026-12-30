@@ -27,6 +27,7 @@ $weekdayNames = [
     <title><?= lang_text('Gestion du planning — Bureau') ?></title>
     <link rel="stylesheet" href="<?= app_url('Enseignant-chercheur/css/stylesGEDesktop.css?v=8') ?>">
     <link rel="stylesheet" href="<?= app_url('Enseignant-chercheur/css/stylesGestionPlanningDesktop.css?v=5') ?>">
+    <link rel="stylesheet" href="<?= app_url('components/mention-special.css?v=1') ?>">
 </head>
 <body>
     <div class="application">
@@ -187,5 +188,6 @@ $weekdayNames = [
         </div>
     </div>
     <script src="<?= app_url('Enseignant-chercheur/js/gestion-planning.js?v=2') ?>"></script>
+    <?php require dirname(__DIR__, 3) . '/components/mention-special.php'; ?>
 </body>
 </html>

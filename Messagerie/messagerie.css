@@ -17,12 +17,14 @@
 .body_messagerie {
     display: flex;
     flex-direction: row;
+    flex-wrap: wrap;
 
     width: 100%;
-    height: 100vh;
+    min-height: 100vh;
 
     font-family: 'Poppins';
-    overflow: hidden;
+    overflow-x: hidden;
+    overflow-y: auto;
 }
 
 

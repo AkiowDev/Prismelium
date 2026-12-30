@@ -81,6 +81,11 @@ input {
     text-decoration: none;
 }
 
+html[lang="en"] .barre-laterale__navigation a[href*="page=planning"] {
+    font-size: clamp(14px, 1.2vw, 18px);
+    white-space: nowrap;
+}
+
 .barre-laterale__navigation a::after {
     position: absolute;
     top: 45px;

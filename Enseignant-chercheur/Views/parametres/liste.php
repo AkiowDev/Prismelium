@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="<?= app_url('Enseignant-chercheur/css/stylesGEDesktop.css?v=8') ?>">
     <link rel="stylesheet" href="<?= app_url('Enseignant-chercheur/css/stylesParametresDesktop.css?v=1') ?>">
     <link rel="stylesheet" href="<?= app_url('Enseignant-chercheur/css/stylesThemeDesktop.css?v=8') ?>">
+    <link rel="stylesheet" href="<?= app_url('components/mention-special.css?v=1') ?>">
 </head>
 <body>
     <div class="application">
@@ -116,5 +117,6 @@
             </main>
         </div>
     </div>
+    <?php require dirname(__DIR__, 3) . '/components/mention-special.php'; ?>
 </body>
 </html>

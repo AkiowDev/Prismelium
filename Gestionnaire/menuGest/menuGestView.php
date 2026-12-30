@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="menuGest.css">
+    <link rel="stylesheet" href="../../components/mention-special.css?v=1">
     <title><?= lang_text('Prismelium - Gestionnaire') ?></title>
 </head>
 <body>
@@ -101,5 +102,6 @@
                 </div>
             </div>
 </div>
+<?php require dirname(__DIR__, 2) . '/components/mention-special.php'; ?>
 </body>
 </html>

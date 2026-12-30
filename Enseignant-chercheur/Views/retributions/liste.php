@@ -6,6 +6,7 @@
     <title><?= lang_text('Gestion des rétributions — Bureau') ?></title>
     <link rel="stylesheet" href="<?= app_url('Enseignant-chercheur/css/stylesGEDesktop.css?v=8') ?>">
     <link rel="stylesheet" href="<?= app_url('Enseignant-chercheur/css/stylesGestionRetributionsDesktop.css?v=1') ?>">
+    <link rel="stylesheet" href="<?= app_url('components/mention-special.css?v=1') ?>">
 </head>
 <body>
     <div class="application">
@@ -87,5 +88,6 @@
         </form>
     </dialog>
     <script src="<?= app_url('Enseignant-chercheur/js/gestion-retributions.js?v=1') ?>"></script>
+    <?php require dirname(__DIR__, 3) . '/components/mention-special.php'; ?>
 </body>
 </html>
