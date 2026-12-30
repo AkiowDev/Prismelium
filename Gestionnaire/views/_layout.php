@@ -1,0 +1,57 @@
+<?php
+$navigation = [
+    ['key' => 'resources', 'label' => 'Liste des ressources', 'href' => 'ressources.php'],
+    ['key' => 'experiments', 'label' => 'Expérimentations', 'href' => 'experimentations.php'],
+    ['key' => 'planning', 'label' => 'Gestion Planning', 'href' => 'planning.php'],
+    ['key' => 'messages', 'label' => 'Messagerie', 'href' => '../../Messagerie/messagerie.php'],
+    ['key' => 'settings', 'label' => 'Paramètres', 'href' => '../../index.php?page=parametres'],
+];
+?>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="gestionnaire-pages.css?v=2">
+    <link rel="stylesheet" href="../../components/mention-special.css?v=1">
+    <title><?= htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8') ?> — Prismelium</title>
+</head>
+<body class="gestionnaire-page">
+    <aside class="gestionnaire-sidebar">
+        <a class="gestionnaire-sidebar__brand" href="../menuGest/menuGest.php" aria-label="Accueil Gestionnaire">
+            <img src="../../images/brain-logo.png" alt="Prismelium">
+        </a>
+
+        <nav class="gestionnaire-sidebar__navigation" aria-label="Navigation principale">
+            <?php foreach ($navigation as $item): ?>
+                <a
+                    href="<?= htmlspecialchars($item['href'], ENT_QUOTES, 'UTF-8') ?>"
+                    class="<?= $activePage === $item['key'] ? 'is-active' : '' ?>"
+                    <?= $activePage === $item['key'] ? 'aria-current="page"' : '' ?>
+                >
+                    <?= htmlspecialchars($item['label'], ENT_QUOTES, 'UTF-8') ?>
+                </a>
+            <?php endforeach; ?>
+        </nav>
+
+        <img class="gestionnaire-sidebar__university" src="../../images/university-logo.png" alt="Le Mans Université">
+    </aside>
+
+    <div class="gestionnaire-main">
+        <header class="gestionnaire-header">
+            <h1>Bienvenue John !</h1>
+            <div class="gestionnaire-profile">
+                <span class="gestionnaire-profile__avatar" aria-hidden="true"></span>
+                <span class="gestionnaire-profile__name">John Doe</span>
+                <button class="gestionnaire-profile__information" type="button" aria-label="Informations">
+                    <img src="../../images/button_i.png" alt="">
+                </button>
+            </div>
+        </header>
+
+        <main class="gestionnaire-content">
+            <?= $pageContent ?>
+        </main>
+    </div>
+</body>
+</html>

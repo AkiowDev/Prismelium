@@ -11,7 +11,7 @@ $escape = static fn (mixed $value): string => htmlspecialchars(
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= lang_text('Paramètres') ?> — Prismelium</title>
-    <link rel="stylesheet" href="<?= app_url('Enseignant-chercheur/css/stylesGEDesktop.css?v=9') ?>">
+    <link rel="stylesheet" href="<?= app_url('Enseignant-chercheur/css/stylesGEDesktop.css?v=10') ?>">
     <link rel="stylesheet" href="<?= app_url('Enseignant-chercheur/css/stylesParametresDesktop.css?v=2') ?>">
     <link rel="stylesheet" href="<?= app_url('Enseignant-chercheur/css/stylesThemeDesktop.css?v=8') ?>">
     <link rel="stylesheet" href="<?= app_url('components/mention-special.css?v=1') ?>">
@@ -23,7 +23,7 @@ $escape = static fn (mixed $value): string => htmlspecialchars(
                 <a class="barre-laterale__marque" href="<?= app_url('index.php?page=enseignant-chercheur') ?>" aria-label="<?= lang_text('Accueil') ?>">
                     <img class="barre-laterale__logo-cerveau" src="<?= app_url('images/brain-logo.png') ?>" alt="">
                 </a>
-                <nav class="barre-laterale__navigation">
+                <nav class="barre-laterale__navigation<?= (int) ($_SESSION['user_role'] ?? 0) === 2 ? ' barre-laterale__navigation--gestionnaire' : '' ?>">
                     <?php if ((int) ($_SESSION['user_role'] ?? 0) === 1): ?>
                         <a href="<?= app_url('index.php?page=retributions') ?>"><?= lang_text('Rétributions') ?></a>
                         <a href="<?= app_url('index.php?page=experimentations') ?>"><?= lang_text('Expérimentations') ?></a>
@@ -35,6 +35,11 @@ $escape = static fn (mixed $value): string => htmlspecialchars(
                         <a href="<?= app_url('Participant/experimentationsParticipant/experimentationsParticipantController.php') ?>"><?= lang_text('Expérimentations') ?></a>
                         <a href="<?= app_url('Messagerie/messagerie.php') ?>"><?= lang_text('Messagerie') ?></a>
                         <a href="<?= app_url('Participant/planningParticipant/planningParticipantController.php') ?>"><?= lang_text('Planning') ?></a>
+                    <?php elseif ((int) ($_SESSION['user_role'] ?? 0) === 2): ?>
+                        <a href="<?= app_url('Gestionnaire/views/ressources.php') ?>"><?= lang_text('Liste des ressources') ?></a>
+                        <a href="<?= app_url('Gestionnaire/views/experimentations.php') ?>"><?= lang_text('Expérimentations') ?></a>
+                        <a href="<?= app_url('Gestionnaire/views/planning.php') ?>"><?= lang_text('Gestion Planning') ?></a>
+                        <a href="<?= app_url('Messagerie/messagerie.php') ?>"><?= lang_text('Messagerie') ?></a>
                     <?php else: ?>
                         <a href="<?= app_url('Gestionnaire/menuGest/menuGest.php') ?>"><?= lang_text('Accueil') ?></a>
                         <a href="<?= app_url('Messagerie/messagerie.php') ?>"><?= lang_text('Messagerie') ?></a>
