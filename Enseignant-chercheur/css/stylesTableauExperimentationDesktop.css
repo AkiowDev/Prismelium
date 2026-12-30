@@ -64,6 +64,11 @@ body {
     margin-right: 13px;
 }
 
+html[lang="en"] .tableau-experience__action:nth-child(2) {
+    font-size: 14px;
+    white-space: nowrap;
+}
+
 .tableau-experience__action:nth-child(3) {
     width: 170px;
 }
