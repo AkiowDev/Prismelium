@@ -318,6 +318,16 @@ final class ExperimentationModele
                     foreach ($documents->fetchAll(PDO::FETCH_COLUMN) as $url) {
                         $removedDocumentUrls[] = (string) $url;
                     }
+                    $deleteResponses = $this->pdo->prepare(
+                        'DELETE FROM REPONSE
+                         WHERE Id_Question IN (
+                             SELECT Id_Question FROM QUESTION
+                             WHERE Id_Quest IN (
+                                 SELECT Id_Quest FROM QUESTIONNAIRE WHERE Id_Exp = :experiment_id
+                             )
+                         )'
+                    );
+                    $deleteResponses->execute(['experiment_id' => $id]);
                     $deleteQuestions = $this->pdo->prepare(
                         'DELETE FROM QUESTION
                          WHERE Id_Quest IN (

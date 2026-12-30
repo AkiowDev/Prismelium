@@ -6,6 +6,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="accueilParticipant.css">
     <link rel="stylesheet" href="../../Enseignant-chercheur/css/stylesThemeDesktop.css?v=8">
+    <link rel="stylesheet" href="../../components/mention-special.css?v=1">
 </head>
 <body>
 
@@ -93,5 +94,6 @@
         </main>
     </div>
 
+    <?php require dirname(__DIR__, 2) . '/components/mention-special.php'; ?>
 </body>
 </html>

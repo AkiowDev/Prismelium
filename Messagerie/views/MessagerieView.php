@@ -15,6 +15,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="<?= app_url('Messagerie/messagerie.css') ?>">
     <link rel="stylesheet" href="<?= app_url('Enseignant-chercheur/css/stylesThemeDesktop.css?v=8') ?>">
+    <link rel="stylesheet" href="<?= app_url('components/mention-special.css?v=1') ?>">
 
     <title><?= lang_text('Prismelium - Messagerie') ?></title>
 </head>
@@ -269,6 +270,6 @@
 
 </div>
 
-
+    <?php $mentionSpecialVariant = 'messagerie'; require dirname(__DIR__, 2) . '/components/mention-special.php'; ?>
 </body>
 </html>

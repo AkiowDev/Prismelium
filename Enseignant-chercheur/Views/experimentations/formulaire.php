@@ -16,6 +16,7 @@ $customRestrictionValues = is_array($formData['restriction_personnalisee'] ?? nu
     <title><?= lang_text($isEditing ? 'Modifier une expérimentation' : 'Créer une expérimentation') ?></title>
     <link rel="stylesheet" href="<?= app_url('Enseignant-chercheur/css/stylesGEDesktop.css?v=8') ?>">
     <link rel="stylesheet" href="<?= app_url('Enseignant-chercheur/css/stylesCreerExperimentationDesktop.css?v=7') ?>">
+    <link rel="stylesheet" href="<?= app_url('components/mention-special.css?v=1') ?>">
 </head>
 <body>
     <div class="application">
@@ -189,5 +190,6 @@ $customRestrictionValues = is_array($formData['restriction_personnalisee'] ?? nu
         </div>
     </div>
     <script src="<?= app_url('Enseignant-chercheur/js/creer-experimentation.js?v=5') ?>"></script>
+    <?php require dirname(__DIR__, 3) . '/components/mention-special.php'; ?>
 </body>
 </html>

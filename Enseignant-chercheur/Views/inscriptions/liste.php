@@ -6,6 +6,7 @@
     <title><?= lang_text('Gestion des inscriptions — Bureau') ?></title>
     <link rel="stylesheet" href="<?= app_url('Enseignant-chercheur/css/stylesGEDesktop.css?v=8') ?>">
     <link rel="stylesheet" href="<?= app_url('Enseignant-chercheur/css/stylesGestionInscriptionsDesktop.css?v=2') ?>">
+    <link rel="stylesheet" href="<?= app_url('components/mention-special.css?v=1') ?>">
 </head>
 <body>
     <div class="application">
@@ -98,5 +99,6 @@
         </form>
     </dialog>
     <script src="<?= app_url('Enseignant-chercheur/js/gestion-inscriptions.js?v=2') ?>"></script>
+    <?php require dirname(__DIR__, 3) . '/components/mention-special.php'; ?>
 </body>
 </html>
