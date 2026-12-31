@@ -206,6 +206,13 @@ input {
     margin-top: 24px;
 }
 
+.planning__vide {
+    margin: 24px 0;
+    color: #282f63;
+    font-size: 18px;
+    text-align: center;
+}
+
 .planning__jour {
     display: flex;
     min-height: 81px;

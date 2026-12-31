@@ -33,6 +33,10 @@ namespace {
             $file = __DIR__ . '/Connexion/connexionController.php';
         } elseif ($class === 'Prismelium\\Models\\ConnexionModel') {
             $file = __DIR__ . '/Connexion/connexionModel.php';
+        } elseif ($class === 'Prismelium\\Controllers\\MenuGestController') {
+            $file = __DIR__ . '/Gestionnaire/menuGest/menuGestController.php';
+        } elseif ($class === 'Prismelium\\Models\\MenuGestModele') {
+            $file = __DIR__ . '/Gestionnaire/menuGest/menuGestModel.php';
         } else {
             $relativeClass = substr($class, strlen($prefix));
             $file = __DIR__ . '/Enseignant-chercheur/' . str_replace('\\', '/', $relativeClass) . '.php';
@@ -73,9 +77,13 @@ namespace Prismelium {
     {
         protected function render(string $template, array $data = []): void
         {
-            $templatePath = $template === 'connexionView'
-                ? __DIR__ . '/Connexion/connexionView.php'
-                : __DIR__ . '/Enseignant-chercheur/Views/' . $template . '.php';
+            if ($template === 'connexionView') {
+                $templatePath = __DIR__ . '/Connexion/connexionView.php';
+            } elseif ($template === 'menuGestView') {
+                $templatePath = __DIR__ . '/Gestionnaire/menuGest/menuGestView.php';
+            } else {
+                $templatePath = __DIR__ . '/Enseignant-chercheur/Views/' . $template . '.php';
+            }
             if (!is_file($templatePath)) {
                 throw new \RuntimeException('View not found: ' . $template);
             }

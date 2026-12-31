@@ -359,6 +359,7 @@ return [
     'Page introuvable.' => 'Page not found.',
     'Accès rapides' => 'Quick links',
     'Cette page est réservée aux enseignants-chercheurs associés à une équipe.' => 'This page is reserved for researchers associated with a team.',
+    'Cette page est réservée aux gestionnaires.' => 'This page is reserved for managers.',
     'Not provided' => 'Not provided',
     'Non renseigné' => 'Not provided',
     'Non renseignée' => 'Not provided',
