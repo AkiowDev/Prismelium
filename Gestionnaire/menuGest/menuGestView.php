@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="menuGest.css?v=2">
+    <link rel="stylesheet" href="menuGest.css?v=3">
     <link rel="stylesheet" href="../../components/mention-special.css?v=1">
     <title><?= lang_text('Prismelium - Gestionnaire') ?></title>
 </head>
@@ -67,7 +67,7 @@
                                 <article class="planning__jour">
                                     <div class="planning__informations">
                                         <p class="planning__date"><?= htmlspecialchars($day['date'], ENT_QUOTES, 'UTF-8') ?></p>
-                                        <p class="planning__evenements"><?= lang_text($day['events']) ?></p>
+                                        <p class="planning__evenements"><?= lang_text('{count} séance(s)', ['count' => $day['events']]) ?></p>
                                     </div>
                                     <img
                                         class="planning__statut"
@@ -77,6 +77,8 @@
                                     >
                                 </article>
                             <?php endforeach; ?>
+                        <?php else: ?>
+                            <p class="planning__vide"><?= lang_text('Aucune séance à venir.') ?></p>
                         <?php endif; ?>
                     </div>
                 </section>
