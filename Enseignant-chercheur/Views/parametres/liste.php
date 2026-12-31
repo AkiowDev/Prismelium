@@ -36,12 +36,12 @@ $escape = static fn (mixed $value): string => htmlspecialchars(
                         <a href="<?= app_url('Messagerie/messagerie.php') ?>"><?= lang_text('Messagerie') ?></a>
                         <a href="<?= app_url('Participant/planningParticipant/planningParticipantController.php') ?>"><?= lang_text('Planning') ?></a>
                     <?php elseif ((int) ($_SESSION['user_role'] ?? 0) === 2): ?>
-                        <a href="<?= app_url('Gestionnaire/views/ressources.php') ?>"><?= lang_text('Liste des ressources') ?></a>
-                        <a href="<?= app_url('Gestionnaire/views/experimentations.php') ?>"><?= lang_text('Expérimentations') ?></a>
-                        <a href="<?= app_url('Gestionnaire/views/planning.php') ?>"><?= lang_text('Gestion Planning') ?></a>
+                        <a href="<?= app_url('Gestionnaire/Views/ressources.php') ?>"><?= lang_text('Liste des ressources') ?></a>
+                        <a href="<?= app_url('Gestionnaire/Views/experimentations.php') ?>"><?= lang_text('Expérimentations') ?></a>
+                        <a href="<?= app_url('Gestionnaire/Views/planning.php') ?>"><?= lang_text('Gestion Planning') ?></a>
                         <a href="<?= app_url('Messagerie/messagerie.php') ?>"><?= lang_text('Messagerie') ?></a>
                     <?php else: ?>
-                        <a href="<?= app_url('Gestionnaire/menuGest/menuGest.php') ?>"><?= lang_text('Accueil') ?></a>
+                        <a href="<?= app_url('index.php?page=gestionnaire') ?>"><?= lang_text('Accueil') ?></a>
                         <a href="<?= app_url('Messagerie/messagerie.php') ?>"><?= lang_text('Messagerie') ?></a>
                     <?php endif; ?>
                     <a href="<?= app_url('index.php?page=parametres') ?>" aria-current="page"><?= lang_text('Paramètres') ?></a>

@@ -26,6 +26,8 @@ final class ParametresControleur extends Controleur
         }
 
         $_SESSION['user_role'] = (int) $user['Id_Role'];
+        $_SESSION['user_first_name'] = (string) $user['Prenom_User'];
+        $_SESSION['user_last_name'] = (string) $user['Nom_User'];
         $_SESSION['theme_mode'] = $user['Mode_User'] === 'Sombre' ? 'Sombre' : 'Clair';
         $_SESSION['language_code'] = $user['Lang_Interface_User'] === 'EN' ? 'EN' : 'FR';
         $roles = $model->listRoles();
@@ -142,6 +144,8 @@ final class ParametresControleur extends Controleur
                         session_regenerate_id(true);
                         $_SESSION['user_mail'] = $email;
                         $_SESSION['user_role'] = (int) $roleId;
+                        $_SESSION['user_first_name'] = $firstName;
+                        $_SESSION['user_last_name'] = $lastName;
                         $this->redirect('index.php?page=parametres&notice=account_saved');
                     } catch (RuntimeException $exception) {
                         $error = $exception->getMessage();
