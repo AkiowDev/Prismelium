@@ -6,19 +6,21 @@ $navigation = [
     ['key' => 'messages', 'label' => 'Messagerie', 'href' => '../../Messagerie/messagerie.php'],
     ['key' => 'settings', 'label' => 'Paramètres', 'href' => '../../index.php?page=parametres'],
 ];
+$firstName = is_string($_SESSION['user_first_name'] ?? null) ? $_SESSION['user_first_name'] : '';
+$lastName = is_string($_SESSION['user_last_name'] ?? null) ? $_SESSION['user_last_name'] : '';
 ?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="gestionnaire-pages.css?v=2">
+    <link rel="stylesheet" href="gestionnaire-pages.css?v=5">
     <link rel="stylesheet" href="../../components/mention-special.css?v=1">
     <title><?= htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8') ?> — Prismelium</title>
 </head>
 <body class="gestionnaire-page">
     <aside class="gestionnaire-sidebar">
-        <a class="gestionnaire-sidebar__brand" href="../menuGest/menuGest.php" aria-label="Accueil Gestionnaire">
+        <a class="gestionnaire-sidebar__brand" href="<?= app_url('index.php?page=gestionnaire') ?>" aria-label="Accueil Gestionnaire">
             <img src="../../images/brain-logo.png" alt="Prismelium">
         </a>
 
@@ -39,10 +41,10 @@ $navigation = [
 
     <div class="gestionnaire-main">
         <header class="gestionnaire-header">
-            <h1>Bienvenue John !</h1>
+            <h1><?= lang_text('Bienvenue {name}', ['name' => $firstName]) ?> !</h1>
             <div class="gestionnaire-profile">
                 <span class="gestionnaire-profile__avatar" aria-hidden="true"></span>
-                <span class="gestionnaire-profile__name">John Doe</span>
+                <span class="gestionnaire-profile__name"><?= htmlspecialchars(trim($firstName . ' ' . $lastName), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></span>
                 <button class="gestionnaire-profile__information" type="button" aria-label="Informations">
                     <img src="../../images/button_i.png" alt="">
                 </button>

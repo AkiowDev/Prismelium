@@ -64,7 +64,8 @@ INSERT INTO CONTRAINTE (Id_Contrainte, Nom_Contrainte, Desc_Contrainte) VALUES
 (7,'Droitier','Le participant doit etre droitier'),
 (8,'Epilepsie','La personne ne doit pas etre epileptique'),
 (9,'Homme','Le participant doit etre un homme'),
-(10,'Sans lunettes','Le participant doit etre sans lunettes');
+(10,'Sans lunettes','Le participant doit etre sans lunettes'),
+(11,'Avec lunettes','La personne doit porter des lunettes');
 
 INSERT INTO UTILISATEUR (Id_User, Nom_User, Prenom_User, Birth_User, Mail_User, Mdp_User, Tel_User, Desc_User, Genre_User, Lang_User, Mode_User, Date_Insc, Rgpd_User, Id_Equipe, Id_Role) VALUES
 (1,'Martin','Alice','1995-04-12','alice.martin@example.com','$2y$10$cCe19cSuLHIE32AFRxITFuKiDmQMepMW4pck0K9qCdzhkm2AG.xq2','0600000001','Administratrice du site','Femme','Francais','Clair','2025-01-10',1,1,1),

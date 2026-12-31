@@ -5,7 +5,7 @@ switch (filter_var($_SESSION['user_role'] ?? null, FILTER_VALIDATE_INT)) {
         $homePath = 'index.php?page=enseignant-chercheur';
         break;
     case 2:
-        $homePath = 'Gestionnaire/menuGest/menuGest.php';
+        $homePath = 'index.php?page=gestionnaire';
         break;
     case 3:
         $homePath = 'Participant/accueilParticipant/accueilParticipantController.php';

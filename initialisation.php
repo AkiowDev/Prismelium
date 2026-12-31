@@ -9,6 +9,7 @@ namespace {
         session_start();
     }
 
+
     $projectRoot = realpath(__DIR__);
     $documentRoot = realpath((string) ($_SERVER['DOCUMENT_ROOT'] ?? ''));
     $projectPath = $projectRoot !== false && $documentRoot !== false
@@ -34,9 +35,13 @@ namespace {
         } elseif ($class === 'Prismelium\\Models\\ConnexionModel') {
             $file = __DIR__ . '/Connexion/connexionModel.php';
         } elseif ($class === 'Prismelium\\Controllers\\MenuGestController') {
-            $file = __DIR__ . '/Gestionnaire/menuGest/menuGestController.php';
+            $file = __DIR__ . '/Gestionnaire/Controllers/MenuGestController.php';
+        } elseif ($class === 'Prismelium\\Controllers\\GestionnaireExperimentationsControleur') {
+            $file = __DIR__ . '/Gestionnaire/Controllers/GestionnaireExperimentationsControleur.php';
         } elseif ($class === 'Prismelium\\Models\\MenuGestModele') {
-            $file = __DIR__ . '/Gestionnaire/menuGest/menuGestModel.php';
+            $file = __DIR__ . '/Gestionnaire/Models/MenuGestModele.php';
+        } elseif ($class === 'Prismelium\\Models\\GestionnaireExperimentationsModele') {
+            $file = __DIR__ . '/Gestionnaire/Models/GestionnaireExperimentationsModele.php';
         } else {
             $relativeClass = substr($class, strlen($prefix));
             $file = __DIR__ . '/Enseignant-chercheur/' . str_replace('\\', '/', $relativeClass) . '.php';
@@ -79,8 +84,8 @@ namespace Prismelium {
         {
             if ($template === 'connexionView') {
                 $templatePath = __DIR__ . '/Connexion/connexionView.php';
-            } elseif ($template === 'menuGestView') {
-                $templatePath = __DIR__ . '/Gestionnaire/menuGest/menuGestView.php';
+            } elseif (strncmp($template, 'gestionnaire/Views/', strlen('gestionnaire/Views/')) === 0) {
+                $templatePath = __DIR__ . '/Gestionnaire/' . substr($template, strlen('gestionnaire/')) . '.php';
             } else {
                 $templatePath = __DIR__ . '/Enseignant-chercheur/Views/' . $template . '.php';
             }
@@ -131,6 +136,39 @@ namespace Prismelium {
                 exit(\lang_text('Cette page est réservée aux enseignants-chercheurs associés à une équipe.'));
             }
 
+            $_SESSION['theme_mode'] = $user['Mode_User'] === 'Sombre' ? 'Sombre' : 'Clair';
+            $_SESSION['language_code'] = $user['Lang_Interface_User'] === 'EN' ? 'EN' : 'FR';
+
+            return $user;
+        }
+    }
+
+    final class GardeGestionnaire
+    {
+        public static function requireManager(): array
+        {
+            $userId = filter_var($_SESSION['user_id'] ?? null, FILTER_VALIDATE_INT);
+            if ($userId === false || $userId < 1) {
+                header('Location: ' . \app_url('index.php?page=connexion'));
+                exit;
+            }
+
+            $user = (new \Prismelium\Models\MenuGestModele())->findUserById((int) $userId);
+            if ($user === null) {
+                session_unset();
+                session_destroy();
+                header('Location: ' . \app_url('index.php?page=connexion'));
+                exit;
+            }
+
+            if ((int) $user['Id_Role'] !== 2) {
+                http_response_code(403);
+                exit(\lang_text('Cette page est réservée aux gestionnaires.'));
+            }
+
+            $_SESSION['user_role'] = 2;
+            $_SESSION['user_first_name'] = (string) $user['Prenom_User'];
+            $_SESSION['user_last_name'] = (string) $user['Nom_User'];
             $_SESSION['theme_mode'] = $user['Mode_User'] === 'Sombre' ? 'Sombre' : 'Clair';
             $_SESSION['language_code'] = $user['Lang_Interface_User'] === 'EN' ? 'EN' : 'FR';
 

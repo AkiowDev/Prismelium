@@ -28,6 +28,8 @@ final class ConnexionController extends \Prismelium\Controleur
                     $_SESSION['user_id'] = $user['Id_User'];
                     $_SESSION['user_mail'] = $user['Mail_User'];
                     $_SESSION['user_role'] = $user['Id_Role'];
+                    $_SESSION['user_first_name'] = (string) $user['Prenom_User'];
+                    $_SESSION['user_last_name'] = (string) $user['Nom_User'];
                     $_SESSION['theme_mode'] = ($user['Mode_User'] ?? 'Clair') === 'Sombre'
                         ? 'Sombre'
                         : 'Clair';
@@ -43,7 +45,7 @@ final class ConnexionController extends \Prismelium\Controleur
                             break;
 
                         case 2:
-                            $this->redirect('Gestionnaire/menuGest/menuGest.php');
+                            $this->redirect('index.php?page=gestionnaire');
                             break;
 
                         default:

@@ -15,6 +15,9 @@ switch ($page) {
     case 'enseignant-chercheur':
         (new \Prismelium\Controllers\TableauDeBordControleur())->index();
         break;
+    case 'gestionnaire':
+        (new \Prismelium\Controllers\MenuGestController())->index();
+        break;
     case 'experimentations':
         (new \Prismelium\Controllers\ExperimentationControleur())->index();
         break;
