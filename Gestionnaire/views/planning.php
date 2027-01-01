@@ -46,12 +46,12 @@ ob_start();
                 <div class="planning-calendar__row" role="row"></div>
             <?php endfor; ?>
 
-            <a class="planning-event planning-event--pending" href="experimentation-detail.php">
+            <a class="planning-event planning-event--pending" href="<?= app_url('index.php?page=gestionnaire-experimentations') ?>">
                 <span>Exp-67.3</span>
                 <time>11h00</time>
                 <small>A valider</small>
             </a>
-            <a class="planning-event planning-event--approved" href="experimentation-detail.php">
+            <a class="planning-event planning-event--approved" href="<?= app_url('index.php?page=gestionnaire-experimentations') ?>">
                 <span>Exp-67.3</span>
                 <time>15h00</time>
                 <small>Validé</small>

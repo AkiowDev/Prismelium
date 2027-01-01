@@ -9,7 +9,8 @@ ob_start();
     <div class="manager-page-heading">
         <h2>Page Expérimentation:</h2>
         <form class="manager-search" role="search" method="get">
-            <img src="../../images/search.png" alt="" aria-hidden="true">
+            <input type="hidden" name="page" value="gestionnaire-experimentations">
+            <img src="<?= app_url('images/search.png') ?>" alt="" aria-hidden="true">
             <input
                 type="search"
                 name="q"
@@ -17,7 +18,7 @@ ob_start();
                 placeholder="<?= lang_text('Rechercher') ?>"
                 aria-label="<?= lang_text('Rechercher une expérimentation') ?>"
             >
-            <img class="manager-search__filter" src="../../images/filter.svg" alt="" aria-hidden="true">
+            <img class="manager-search__filter" src="<?= app_url('images/filter.svg') ?>" alt="" aria-hidden="true">
         </form>
     </div>
 
@@ -31,7 +32,7 @@ ob_start();
         <?php else: ?>
             <?php foreach ($experiments as $index => $experiment): ?>
                 <?php $color = $colors[$index % count($colors)]; ?>
-                <a class="experiment-card experiment-card--<?= $color ?>" href="experimentation-detail.php?id=<?= (int) $experiment['Id_Exp'] ?>">
+                <a class="experiment-card experiment-card--<?= $color ?>" href="<?= app_url('index.php?page=gestionnaire-experimentation-detail&id=' . (int) $experiment['Id_Exp']) ?>">
                     <span class="experiment-card__caption"><?= htmlspecialchars((string) $experiment['Nom_Exp'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></span>
                 </a>
             <?php endforeach; ?>
