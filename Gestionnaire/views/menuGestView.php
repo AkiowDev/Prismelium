@@ -21,7 +21,7 @@
         <nav class="barre-laterale__navigation" aria-label="<?= lang_text('Navigation principale') ?>">
             <a href="<?= app_url('index.php?page=gestionnaire-ressources') ?>"><?= lang_text('Liste des ressources') ?></a>
             <a href="<?= app_url('index.php?page=gestionnaire-experimentations') ?>"><?= lang_text('Expérimentations') ?></a>
-            <a href="<?= app_url('Gestionnaire/Views/planning.php') ?>"><?= lang_text('Gestion Planning') ?></a>
+            <a href="<?= app_url('index.php?page=gestionnaire-planning') ?>"><?= lang_text('Gestion Planning') ?></a>
             <a href="<?= app_url('Messagerie/messagerie.php') ?>"><?= lang_text('Messagerie') ?></a>
             <a href="<?= app_url('index.php?page=parametres') ?>"><?= lang_text('Paramètres') ?></a>
         </nav>
@@ -84,7 +84,7 @@
                 </section>
                             
                 <div class="cartes-container">
-                    <a href="<?= app_url('Gestionnaire/Views/planning.php') ?>" class="carte carte--planning">
+                    <a href="<?= app_url('index.php?page=gestionnaire-planning') ?>" class="carte carte--planning">
                         <div class="carte__visuel">
                             <img src="<?= app_url('images/planning.png') ?>" alt="<?= lang_text('Illustration Planning') ?>">
                         </div>
