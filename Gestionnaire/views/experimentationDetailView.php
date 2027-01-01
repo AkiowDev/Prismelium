@@ -48,6 +48,7 @@ ob_start();
                     <?php endforeach; ?>
                 <?php endif; ?>
             </div>
+            <a class="experiment-detail-panel__more" href="<?= app_url('index.php?page=gestionnaire-participants&id=' . (int) $experiment['Id_Exp']) ?>"><?= lang_text('Voir plus') ?></a>
         </section>
 
         <section class="experiment-detail-panel" aria-labelledby="resources-heading">
@@ -67,6 +68,7 @@ ob_start();
                     <?php endforeach; ?>
                 <?php endif; ?>
             </div>
+            <a class="experiment-detail-panel__more" href="<?= app_url('index.php?page=gestionnaire-ressources-experimentation&id=' . (int) $experiment['Id_Exp']) ?>"><?= lang_text('Voir plus') ?></a>
         </section>
     </div>
 </section>

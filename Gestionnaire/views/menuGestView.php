@@ -19,7 +19,7 @@
         </a>
 
         <nav class="barre-laterale__navigation" aria-label="<?= lang_text('Navigation principale') ?>">
-            <a href="<?= app_url('Gestionnaire/Views/ressources.php') ?>"><?= lang_text('Liste des ressources') ?></a>
+            <a href="<?= app_url('index.php?page=gestionnaire-ressources') ?>"><?= lang_text('Liste des ressources') ?></a>
             <a href="<?= app_url('Gestionnaire/Views/experimentations.php') ?>"><?= lang_text('Expérimentations') ?></a>
             <a href="<?= app_url('Gestionnaire/Views/planning.php') ?>"><?= lang_text('Gestion Planning') ?></a>
             <a href="<?= app_url('Messagerie/messagerie.php') ?>"><?= lang_text('Messagerie') ?></a>

@@ -73,4 +73,82 @@ final class GestionnaireExperimentationsControleur extends Controleur
             'resources' => $resources,
         ]);
     }
+
+    public function participants(): void
+    {
+        $manager = GardeGestionnaire::requireManager();
+        $teamId = filter_var($manager['Id_Equipe'] ?? null, FILTER_VALIDATE_INT);
+        $experimentId = filter_var($_GET['id'] ?? null, FILTER_VALIDATE_INT);
+        if ($teamId === false || $teamId < 1 || $experimentId === false || $experimentId < 1) {
+            http_response_code(404);
+            exit(\lang_text('Expérimentation introuvable.'));
+        }
+
+        $model = new GestionnaireExperimentationsModele();
+        $experiment = $model->findForTeam((int) $teamId, (int) $experimentId);
+        if ($experiment === null) {
+            http_response_code(404);
+            exit(\lang_text('Expérimentation introuvable.'));
+        }
+
+        $searchTerm = trim(is_string($_GET['q'] ?? null) ? $_GET['q'] : '');
+        $participants = array_map(
+            static function (array $participant): array {
+                $status = (string) $participant['Statut_Insc'];
+                return [
+                    'name' => trim((string) $participant['Prenom_User'] . ' ' . (string) $participant['Nom_User']),
+                    'description' => trim((string) ($participant['Desc_User'] ?? '')),
+                    'status' => $status === 'Validee'
+                        ? \lang_text('Validé')
+                        : ($status === 'Refusee' ? \lang_text('Refusé') : \lang_text('En attente')),
+                    'date' => (new DateTimeImmutable((string) $participant['Date_Demande']))->format('d/m/Y'),
+                ];
+            },
+            $model->participantsForTeam((int) $teamId, (int) $experimentId, $searchTerm)
+        );
+
+        $this->render('gestionnaire/Views/participantsExperimentationView', [
+            'experiment' => $experiment,
+            'experimentId' => (int) $experimentId,
+            'participants' => $participants,
+            'searchTerm' => $searchTerm,
+        ]);
+    }
+
+    public function resources(): void
+    {
+        $manager = GardeGestionnaire::requireManager();
+        $teamId = filter_var($manager['Id_Equipe'] ?? null, FILTER_VALIDATE_INT);
+        $experimentId = filter_var($_GET['id'] ?? null, FILTER_VALIDATE_INT);
+        if ($teamId === false || $teamId < 1 || $experimentId === false || $experimentId < 1) {
+            http_response_code(404);
+            exit(\lang_text('Expérimentation introuvable.'));
+        }
+
+        $model = new GestionnaireExperimentationsModele();
+        $experiment = $model->findForTeam((int) $teamId, (int) $experimentId);
+        if ($experiment === null) {
+            http_response_code(404);
+            exit(\lang_text('Expérimentation introuvable.'));
+        }
+
+        $searchTerm = trim(is_string($_GET['q'] ?? null) ? $_GET['q'] : '');
+        $resources = array_map(
+            static fn (array $resource): array => [
+                'name' => (string) $resource['Nom_Res'],
+                'type' => (string) $resource['Type_Res'],
+                'weight' => $resource['Poids_Res'] === null ? null : (string) $resource['Poids_Res'],
+                'storage' => trim((string) ($resource['Stockage_Res'] ?? '')),
+                'sessionCount' => (int) $resource['SessionCount'],
+            ],
+            $model->resourcesForTeam((int) $teamId, (int) $experimentId, $searchTerm)
+        );
+
+        $this->render('gestionnaire/Views/ressourcesExperimentationView', [
+            'experiment' => $experiment,
+            'experimentId' => (int) $experimentId,
+            'resources' => $resources,
+            'searchTerm' => $searchTerm,
+        ]);
+    }
 }
