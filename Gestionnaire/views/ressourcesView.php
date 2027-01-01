@@ -49,7 +49,7 @@ ob_start();
             <?php else: ?>
                 <?php foreach ($resources as $resource): ?>
                     <tr>
-                        <td><a href="<?= app_url('Gestionnaire/Views/ressource-detail.php') ?>"><?= $escape($resource['name']) ?></a></td>
+                        <td><a href="<?= app_url('index.php?page=gestionnaire-ressource-detail&id=' . $resource['id']) ?>"><?= $escape($resource['name']) ?></a></td>
                         <td>
                             <span><?= lang_text('Type : {type}', ['type' => $resource['type']]) ?></span>
                             <?php if ($resource['weight'] !== null): ?>

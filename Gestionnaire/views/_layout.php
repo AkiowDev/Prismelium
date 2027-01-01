@@ -14,7 +14,7 @@ $lastName = is_string($_SESSION['user_last_name'] ?? null) ? $_SESSION['user_las
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="<?= app_url('Gestionnaire/Views/gestionnaire-pages.css?v=7') ?>">
+    <link rel="stylesheet" href="<?= app_url('Gestionnaire/Views/gestionnaire-pages.css?v=8') ?>">
     <link rel="stylesheet" href="<?= app_url('components/mention-special.css?v=1') ?>">
     <title><?= htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8') ?> — Prismelium</title>
 </head>
