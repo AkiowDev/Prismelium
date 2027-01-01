@@ -198,7 +198,7 @@ body.gestionnaire-page {
     background: #f8f8f8;
 }
 
-.manager-search > img:first-child {
+.manager-search > img:not(.manager-search__filter) {
     width: 34px;
     height: 34px;
     flex: none;
@@ -225,8 +225,33 @@ body.gestionnaire-page {
 
 .manager-search .manager-search__filter {
     display: block;
+    width: 22px;
+    height: 22px;
     flex: none;
+    object-fit: contain;
     opacity: 0.55;
+}
+
+.manager-search__submit {
+    flex: none;
+    padding: 9px 13px;
+    border: 0;
+    border-radius: 7px;
+    background: var(--manager-orange);
+    color: #fff;
+    font: inherit;
+    font-size: 15px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.manager-search__submit:hover {
+    background: #d83a14;
+}
+
+.manager-search__submit:focus-visible {
+    outline: 3px solid #111;
+    outline-offset: 2px;
 }
 
 .experiment-grid {

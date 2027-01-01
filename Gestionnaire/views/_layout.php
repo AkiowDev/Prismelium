@@ -1,6 +1,6 @@
 <?php
 $navigation = [
-    ['key' => 'resources', 'label' => 'Liste des ressources', 'href' => 'ressources.php'],
+    ['key' => 'resources', 'label' => 'Liste des ressources', 'href' => \app_url('index.php?page=gestionnaire-ressources')],
     ['key' => 'experiments', 'label' => 'Expérimentations', 'href' => 'experimentations.php'],
     ['key' => 'planning', 'label' => 'Gestion Planning', 'href' => 'planning.php'],
     ['key' => 'messages', 'label' => 'Messagerie', 'href' => '../../Messagerie/messagerie.php'],
@@ -14,7 +14,7 @@ $lastName = is_string($_SESSION['user_last_name'] ?? null) ? $_SESSION['user_las
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="gestionnaire-pages.css?v=5">
+    <link rel="stylesheet" href="gestionnaire-pages.css?v=6">
     <link rel="stylesheet" href="../../components/mention-special.css?v=1">
     <title><?= htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8') ?> — Prismelium</title>
 </head>

@@ -18,6 +18,15 @@ switch ($page) {
     case 'gestionnaire':
         (new \Prismelium\Controllers\MenuGestController())->index();
         break;
+    case 'gestionnaire-ressources':
+        (new \Prismelium\Controllers\GestionnaireRessourcesControleur())->index();
+        break;
+    case 'gestionnaire-participants':
+        (new \Prismelium\Controllers\GestionnaireExperimentationsControleur())->participants();
+        break;
+    case 'gestionnaire-ressources-experimentation':
+        (new \Prismelium\Controllers\GestionnaireExperimentationsControleur())->resources();
+        break;
     case 'experimentations':
         (new \Prismelium\Controllers\ExperimentationControleur())->index();
         break;
