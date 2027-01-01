@@ -10,7 +10,7 @@ $escape = static fn (mixed $value): string => htmlspecialchars(
 ob_start();
 ?>
 <section class="manager-screen experiment-detail-screen">
-    <a class="experiment-detail-back" href="experimentations.php"><?= lang_text('← Retour aux expérimentations') ?></a>
+    <a class="experiment-detail-back" href="<?= app_url('index.php?page=gestionnaire-experimentations') ?>"><?= lang_text('← Retour aux expérimentations') ?></a>
     <h2 class="manager-detail-title"><?= $escape($experiment['Nom_Exp']) ?></h2>
     <p class="manager-detail-description">
         <?= $experiment['Desc_Exp'] !== null && trim((string) $experiment['Desc_Exp']) !== ''
@@ -39,7 +39,7 @@ ob_start();
                 <?php else: ?>
                     <?php foreach ($participants as $participant): ?>
                         <article class="experiment-detail-card <?= $participant['approved'] ? 'is-approved' : 'is-pending' ?>">
-                            <img src="../../images/gestionnaire-participant.svg" alt="" aria-hidden="true">
+                            <img src="<?= app_url('images/gestionnaire-participant.svg') ?>" alt="" aria-hidden="true">
                             <div>
                                 <span><?= $escape($participant['name']) ?></span>
                                 <span><?= $escape($participant['status']) ?></span>
@@ -59,7 +59,7 @@ ob_start();
                 <?php else: ?>
                     <?php foreach ($resources as $resource): ?>
                         <article class="experiment-detail-card experiment-detail-card--resource">
-                            <img src="../../images/gestionnaire-resource.svg" alt="" aria-hidden="true">
+                            <img src="<?= app_url('images/gestionnaire-resource.svg') ?>" alt="" aria-hidden="true">
                             <div>
                                 <span><?= $escape($resource['name']) ?></span>
                                 <span><?= lang_text('Type : {type}', ['type' => $resource['type']]) ?></span>

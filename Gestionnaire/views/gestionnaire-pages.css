@@ -374,6 +374,11 @@ body.gestionnaire-page {
 .resource-table__description-column { width: 62%; }
 .resource-table__usage-column { width: 20%; }
 
+.resource-table .manager-data-table__emphasis {
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
 .manager-table-copy {
     display: grid;
     grid-template-columns: auto minmax(20px, 1fr);

@@ -13,7 +13,8 @@ ob_start();
     <div class="manager-page-heading">
         <h2><?= lang_text('Liste des ressources') ?></h2>
         <form class="manager-search" role="search" method="get">
-            <img src="../../images/search.png" alt="" aria-hidden="true">
+            <input type="hidden" name="page" value="gestionnaire-ressources">
+            <img src="<?= app_url('images/search.png') ?>" alt="" aria-hidden="true">
             <input
                 type="search"
                 name="q"
@@ -48,11 +49,11 @@ ob_start();
             <?php else: ?>
                 <?php foreach ($resources as $resource): ?>
                     <tr>
-                        <td><a href="ressource-detail.php"><?= $escape($resource['name']) ?></a></td>
+                        <td><a href="<?= app_url('Gestionnaire/Views/ressource-detail.php') ?>"><?= $escape($resource['name']) ?></a></td>
                         <td>
                             <span><?= lang_text('Type : {type}', ['type' => $resource['type']]) ?></span>
                             <?php if ($resource['weight'] !== null): ?>
-                                <br><span><?= lang_text('Poids : {weight}', ['weight' => $resource['weight']]) ?></span>
+                                <br><span><?= lang_text('Poids : {weight} kg', ['weight' => $resource['weight']]) ?></span>
                             <?php endif; ?>
                             <?php if ($resource['storage'] !== ''): ?>
                                 <br><span><?= lang_text('Stockage : {storage}', ['storage' => $resource['storage']]) ?></span>

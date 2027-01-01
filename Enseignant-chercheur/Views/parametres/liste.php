@@ -37,7 +37,7 @@ $escape = static fn (mixed $value): string => htmlspecialchars(
                         <a href="<?= app_url('Participant/planningParticipant/planningParticipantController.php') ?>"><?= lang_text('Planning') ?></a>
                     <?php elseif ((int) ($_SESSION['user_role'] ?? 0) === 2): ?>
                         <a href="<?= app_url('index.php?page=gestionnaire-ressources') ?>"><?= lang_text('Liste des ressources') ?></a>
-                        <a href="<?= app_url('Gestionnaire/Views/experimentations.php') ?>"><?= lang_text('Expérimentations') ?></a>
+                        <a href="<?= app_url('index.php?page=gestionnaire-experimentations') ?>"><?= lang_text('Expérimentations') ?></a>
                         <a href="<?= app_url('Gestionnaire/Views/planning.php') ?>"><?= lang_text('Gestion Planning') ?></a>
                         <a href="<?= app_url('Messagerie/messagerie.php') ?>"><?= lang_text('Messagerie') ?></a>
                     <?php else: ?>
