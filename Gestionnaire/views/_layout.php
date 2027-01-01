@@ -2,7 +2,7 @@
 $navigation = [
     ['key' => 'resources', 'label' => 'Liste des ressources', 'href' => \app_url('index.php?page=gestionnaire-ressources')],
     ['key' => 'experiments', 'label' => 'Expérimentations', 'href' => \app_url('index.php?page=gestionnaire-experimentations')],
-    ['key' => 'planning', 'label' => 'Gestion Planning', 'href' => \app_url('Gestionnaire/Views/planning.php')],
+    ['key' => 'planning', 'label' => 'Gestion Planning', 'href' => \app_url('index.php?page=gestionnaire-planning')],
     ['key' => 'messages', 'label' => 'Messagerie', 'href' => \app_url('Messagerie/messagerie.php')],
     ['key' => 'settings', 'label' => 'Paramètres', 'href' => \app_url('index.php?page=parametres')],
 ];
@@ -14,7 +14,7 @@ $lastName = is_string($_SESSION['user_last_name'] ?? null) ? $_SESSION['user_las
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="<?= app_url('Gestionnaire/Views/gestionnaire-pages.css?v=8') ?>">
+    <link rel="stylesheet" href="<?= app_url('Gestionnaire/Views/gestionnaire-pages.css?v=10') ?>">
     <link rel="stylesheet" href="<?= app_url('components/mention-special.css?v=1') ?>">
     <title><?= htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8') ?> — Prismelium</title>
 </head>

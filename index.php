@@ -18,6 +18,9 @@ switch ($page) {
     case 'gestionnaire':
         (new \Prismelium\Controllers\MenuGestController())->index();
         break;
+    case 'gestionnaire-planning':
+        (new \Prismelium\Controllers\GestionnairePlanningControleur())->index();
+        break;
     case 'gestionnaire-ressources':
         (new \Prismelium\Controllers\GestionnaireRessourcesControleur())->index();
         break;

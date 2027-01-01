@@ -42,6 +42,8 @@ namespace {
             $file = __DIR__ . '/Gestionnaire/Controllers/GestionnaireRessourcesControleur.php';
         } elseif ($class === 'Prismelium\\Controllers\\GestionnaireRessourceDetailControleur') {
             $file = __DIR__ . '/Gestionnaire/Controllers/GestionnaireRessourceDetailControleur.php';
+        } elseif ($class === 'Prismelium\\Controllers\\GestionnairePlanningControleur') {
+            $file = __DIR__ . '/Gestionnaire/Controllers/GestionnairePlanningControleur.php';
         } elseif ($class === 'Prismelium\\Models\\MenuGestModele') {
             $file = __DIR__ . '/Gestionnaire/Models/MenuGestModele.php';
         } elseif ($class === 'Prismelium\\Models\\GestionnaireExperimentationsModele') {
@@ -50,6 +52,8 @@ namespace {
             $file = __DIR__ . '/Gestionnaire/Models/GestionnaireRessourcesModele.php';
         } elseif ($class === 'Prismelium\\Models\\GestionnaireRessourceDetailModele') {
             $file = __DIR__ . '/Gestionnaire/Models/GestionnaireRessourceDetailModele.php';
+        } elseif ($class === 'Prismelium\\Models\\GestionnairePlanningModele') {
+            $file = __DIR__ . '/Gestionnaire/Models/GestionnairePlanningModele.php';
         } else {
             $relativeClass = substr($class, strlen($prefix));
             $file = __DIR__ . '/Enseignant-chercheur/' . str_replace('\\', '/', $relativeClass) . '.php';
