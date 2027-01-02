@@ -178,6 +178,19 @@
     font-weight: 700;
 }
 
+.parametres-bouton--deconnexion {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 0;
+    background: #a12020;
+    text-decoration: none;
+}
+
+.parametres-bouton--deconnexion:hover {
+    background: #781515;
+}
+
 .parametres-bouton:hover {
     background: #1d316f;
 }

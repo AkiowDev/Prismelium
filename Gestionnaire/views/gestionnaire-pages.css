@@ -1,7 +1,7 @@
 :root {
     color-scheme: light;
     font-family: Poppins, Inter, Arial, sans-serif;
-    --manager-sidebar-width: clamp(220px, 21.39vw, 308px);
+    --manager-sidebar-width: clamp(220px, 21.4vw, 308px);
     --manager-sidebar-color: #282f63;
     --manager-orange: #d4451b;
     --manager-red: #b54321;
@@ -77,6 +77,11 @@ body.gestionnaire-page {
     height: 2px;
     background: #fff;
     content: "";
+}
+
+html[lang="en"] .gestionnaire-sidebar__navigation a[href*="page=gestionnaire-planning"] {
+    font-size: clamp(14px, 1.2vw, 18px);
+    white-space: nowrap;
 }
 
 .gestionnaire-sidebar__navigation a:focus-visible,
@@ -751,6 +756,127 @@ body.gestionnaire-page {
     font-size: 25px;
     line-height: 1;
     cursor: pointer;
+}
+
+html[data-theme="dark"] {
+    color-scheme: dark;
+    --manager-sidebar-color: #282f63;
+    --manager-orange: #ff7652;
+    --manager-red: #d65b36;
+    --manager-gray: #2a3241;
+}
+
+html[data-theme="dark"] body.gestionnaire-page {
+    background: #151a23;
+    color: #e7eaf0;
+}
+
+html[data-theme="dark"] .gestionnaire-header,
+html[data-theme="dark"] .gestionnaire-main,
+html[data-theme="dark"] .gestionnaire-content {
+    background: #151a23;
+    color: #e7eaf0;
+}
+
+html[data-theme="dark"] .gestionnaire-profile__avatar {
+    background: #3b4352;
+}
+
+html[data-theme="dark"] .manager-search {
+    border-color: #4a5364;
+    background: #1c222d;
+}
+
+html[data-theme="dark"] .manager-search input,
+html[data-theme="dark"] .manager-search input::placeholder,
+html[data-theme="dark"] .experiment-grid__empty {
+    color: #e7eaf0;
+}
+
+html[data-theme="dark"] .manager-search > img:not(.manager-search__filter) {
+    opacity: 0.8;
+    filter: brightness(0) invert(1);
+}
+
+html[data-theme="dark"] .manager-data-table tbody td {
+    border-color: #151a23;
+    background: #222936;
+    color: #e7eaf0;
+}
+
+html[data-theme="dark"] .manager-data-table__emphasis,
+html[data-theme="dark"] .manager-detail-description,
+html[data-theme="dark"] .experiment-detail-back,
+html[data-theme="dark"] .resource-detail-associations,
+html[data-theme="dark"] .resource-detail-sessions {
+    color: #e7eaf0;
+}
+
+html[data-theme="dark"] .manager-table-copy__dots {
+    border-color: #aeb8c7;
+}
+
+html[data-theme="dark"] .planning-filter,
+html[data-theme="dark"] .planning-filter-select,
+html[data-theme="dark"] .resource-association-experiment select,
+html[data-theme="dark"] .experiment-detail-meta__status > span:last-child {
+    border-color: #4a5364;
+    background: #1c222d;
+    color: #f0f2f6;
+}
+
+html[data-theme="dark"] .planning-calendar__day {
+    color: #c3cad5;
+}
+
+html[data-theme="dark"] .planning-calendar__vertical-line,
+html[data-theme="dark"] .planning-calendar__horizontal-line {
+    filter: invert(1) grayscale(1);
+}
+
+html[data-theme="dark"] .planning-event {
+    border-color: #151a23;
+    color: #111;
+}
+
+html[data-theme="dark"] .planning-feedback {
+    color: #e7eaf0;
+}
+
+html[data-theme="dark"] .planning-feedback[role="alert"],
+html[data-theme="dark"] .resource-detail-feedback--error {
+    color: #ffaaaa;
+}
+
+html[data-theme="dark"] .resource-detail-feedback--success {
+    color: #9de3a1;
+}
+
+html[data-theme="dark"] .resource-detail-associations__list li,
+html[data-theme="dark"] .resource-session-option {
+    border-color: #3b4352;
+    background: #222936;
+    color: #e7eaf0;
+}
+
+html[data-theme="dark"] .experiment-detail-panel {
+    border-color: #a43c20;
+    background: #4b2c26;
+    color: #f0f2f6;
+}
+
+html[data-theme="dark"] .experiment-detail-card.is-pending {
+    border-color: #8f4242;
+    background: #563333;
+}
+
+html[data-theme="dark"] .experiment-detail-card.is-approved {
+    border-color: #437b38;
+    background: #2b4a2a;
+}
+
+html[data-theme="dark"] .experiment-detail-panel__more {
+    color: #e7eaf0;
 }
 
 .experiment-detail-screen .manager-detail-title {

@@ -190,6 +190,8 @@ return [
     'Samedi' => 'Saturday',
     'Liste des ressources' => 'Resource list',
     'Planning hebdomadaire' => 'Weekly schedule',
+    'Session' => 'Session',
+    'Déconnexion' => 'Sign out',
     'Filtrer par expérimentation' => 'Filter by experiment',
     'Toutes les expérimentations' => 'All experiments',
     'Filtrer' => 'Filter',

@@ -90,6 +90,11 @@ html[lang="en"] .barre-laterale__navigation a[href*="page=planning"] {
     white-space: nowrap;
 }
 
+html[lang="en"] .barre-laterale__navigation a[href*="page=gestionnaire-planning"] {
+    font-size: clamp(14px, 1.2vw, 18px);
+    white-space: nowrap;
+}
+
 .barre-laterale__navigation a::after {
     position: absolute;
     top: 45px;

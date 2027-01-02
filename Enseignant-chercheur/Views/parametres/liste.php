@@ -11,7 +11,7 @@ $escape = static fn (mixed $value): string => htmlspecialchars(
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= lang_text('Paramètres') ?> — Prismelium</title>
-    <link rel="stylesheet" href="<?= app_url('Enseignant-chercheur/css/stylesGEDesktop.css?v=10') ?>">
+    <link rel="stylesheet" href="<?= app_url('Enseignant-chercheur/css/stylesGEDesktop.css?v=11') ?>">
     <link rel="stylesheet" href="<?= app_url('Enseignant-chercheur/css/stylesParametresDesktop.css?v=2') ?>">
     <link rel="stylesheet" href="<?= app_url('Enseignant-chercheur/css/stylesThemeDesktop.css?v=8') ?>">
     <link rel="stylesheet" href="<?= app_url('components/mention-special.css?v=1') ?>">
@@ -174,7 +174,7 @@ $escape = static fn (mixed $value): string => htmlspecialchars(
                     </form>
                 </section>
 
-                <?php if (in_array((int) ($_SESSION['user_role'] ?? 0), [1, 3], true)): ?>
+                <?php if (in_array((int) ($_SESSION['user_role'] ?? 0), [1, 2, 3], true)): ?>
                 <section class="parametres-section" aria-labelledby="titre-apparence">
                     <h2 id="titre-apparence"><?= lang_text('Apparence') ?></h2>
                     <p class="parametres-section__description">
@@ -232,6 +232,13 @@ $escape = static fn (mixed $value): string => htmlspecialchars(
                         </fieldset>
                         <button class="parametres-bouton" type="submit"><?= lang_text('Enregistrer') ?></button>
                     </form>
+                </section>
+
+                <section class="parametres-section" aria-labelledby="titre-deconnexion">
+                    <h2 id="titre-deconnexion"><?= lang_text('Session') ?></h2>
+                    <a class="parametres-bouton parametres-bouton--deconnexion" href="<?= app_url('Messagerie/Deconnexion.php') ?>">
+                        <?= lang_text('Déconnexion') ?>
+                    </a>
                 </section>
             </main>
         </div>

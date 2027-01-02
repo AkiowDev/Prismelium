@@ -159,7 +159,7 @@ final class ParametresControleur extends Controleur
                     }
                 }
             } else {
-                if (!in_array((int) $user['Id_Role'], [1, 3], true)) {
+                if (!in_array((int) $user['Id_Role'], [1, 2, 3], true)) {
                     http_response_code(403);
                     $error = 'Le mode d’affichage n’est pas disponible pour ce compte.';
                     $this->render('parametres/liste', [
