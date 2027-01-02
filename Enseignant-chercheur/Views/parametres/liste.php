@@ -174,7 +174,7 @@ $escape = static fn (mixed $value): string => htmlspecialchars(
                     </form>
                 </section>
 
-                <?php if (in_array((int) ($_SESSION['user_role'] ?? 0), [1, 3], true)): ?>
+                <?php if (in_array((int) ($_SESSION['user_role'] ?? 0), [1, 2, 3], true)): ?>
                 <section class="parametres-section" aria-labelledby="titre-apparence">
                     <h2 id="titre-apparence"><?= lang_text('Apparence') ?></h2>
                     <p class="parametres-section__description">

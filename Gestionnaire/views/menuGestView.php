@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="<?= language_code() === 'EN' ? 'en' : 'fr' ?>">
+<html lang="<?= language_code() === 'EN' ? 'en' : 'fr' ?>" data-theme="<?= ($_SESSION['theme_mode'] ?? 'Clair') === 'Sombre' ? 'dark' : 'light' ?>">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="<?= app_url('Gestionnaire/css/menuGest.css?v=3') ?>">
+    <link rel="stylesheet" href="<?= app_url('Gestionnaire/css/menuGest.css?v=4') ?>">
     <link rel="stylesheet" href="<?= app_url('components/mention-special.css?v=1') ?>">
     <title><?= lang_text('Prismelium - Gestionnaire') ?></title>
 </head>

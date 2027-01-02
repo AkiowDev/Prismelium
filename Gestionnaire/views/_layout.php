@@ -10,11 +10,11 @@ $firstName = is_string($_SESSION['user_first_name'] ?? null) ? $_SESSION['user_f
 $lastName = is_string($_SESSION['user_last_name'] ?? null) ? $_SESSION['user_last_name'] : '';
 ?>
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="<?= language_code() === 'EN' ? 'en' : 'fr' ?>" data-theme="<?= ($_SESSION['theme_mode'] ?? 'Clair') === 'Sombre' ? 'dark' : 'light' ?>">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="<?= app_url('Gestionnaire/Views/gestionnaire-pages.css?v=10') ?>">
+    <link rel="stylesheet" href="<?= app_url('Gestionnaire/Views/gestionnaire-pages.css?v=11') ?>">
     <link rel="stylesheet" href="<?= app_url('components/mention-special.css?v=1') ?>">
     <title><?= htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8') ?> — Prismelium</title>
 </head>
