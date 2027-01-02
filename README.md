@@ -9,8 +9,6 @@ Espace de travail pour Prismelium
 - Participant : Création session exp + questionnaire
 
 ## Ce qu'il reste à faire : 
-- Dark Mode 
-- Lang 
 - Version mobile
 - Autres
 

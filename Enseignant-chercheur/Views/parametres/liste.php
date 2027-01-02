@@ -233,6 +233,13 @@ $escape = static fn (mixed $value): string => htmlspecialchars(
                         <button class="parametres-bouton" type="submit"><?= lang_text('Enregistrer') ?></button>
                     </form>
                 </section>
+
+                <section class="parametres-section" aria-labelledby="titre-deconnexion">
+                    <h2 id="titre-deconnexion"><?= lang_text('Session') ?></h2>
+                    <a class="parametres-bouton parametres-bouton--deconnexion" href="<?= app_url('Messagerie/Deconnexion.php') ?>">
+                        <?= lang_text('Déconnexion') ?>
+                    </a>
+                </section>
             </main>
         </div>
     </div>
