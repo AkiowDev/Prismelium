@@ -4,6 +4,8 @@ declare(strict_types=1);
 namespace Prismelium\Models;
 
 use PDO;
+use RuntimeException;
+use Throwable;
 
 final class GestionnaireRessourcesModele
 {
@@ -41,5 +43,100 @@ final class GestionnaireRessourcesModele
         ]);
 
         return $query->fetchAll();
+    }
+
+    public function create(
+        string $name,
+        string $type,
+        ?string $weight,
+        ?string $storage,
+        bool $available
+    ): void {
+        $query = $this->pdo->prepare(
+            'INSERT INTO RESSOURCE (Nom_Res, Dispo_Res, Type_Res, Poids_Res, Stockage_Res)
+             VALUES (:name, :available, :type, :weight, :storage)'
+        );
+        $query->execute([
+            'name' => $name,
+            'available' => $available ? 1 : 0,
+            'type' => $type,
+            'weight' => $weight,
+            'storage' => $storage,
+        ]);
+    }
+
+    public function update(
+        int $resourceId,
+        string $name,
+        string $type,
+        ?string $weight,
+        ?string $storage,
+        bool $available
+    ): void {
+        $query = $this->pdo->prepare(
+            'UPDATE RESSOURCE
+             SET Nom_Res = :name,
+                 Dispo_Res = :available,
+                 Type_Res = :type,
+                 Poids_Res = :weight,
+                 Stockage_Res = :storage
+             WHERE Id_Res = :resource_id'
+        );
+        $query->execute([
+            'name' => $name,
+            'available' => $available ? 1 : 0,
+            'type' => $type,
+            'weight' => $weight,
+            'storage' => $storage,
+            'resource_id' => $resourceId,
+        ]);
+        if ($query->rowCount() === 0 && !$this->exists($resourceId)) {
+            throw new RuntimeException('Cette ressource est introuvable.');
+        }
+    }
+
+    public function delete(int $resourceId): void
+    {
+        $this->pdo->beginTransaction();
+        try {
+            $resource = $this->pdo->prepare(
+                'SELECT Id_Res FROM RESSOURCE WHERE Id_Res = :resource_id FOR UPDATE'
+            );
+            $resource->execute(['resource_id' => $resourceId]);
+            if ($resource->fetchColumn() === false) {
+                throw new RuntimeException('Cette ressource est introuvable.');
+            }
+
+            $reservations = $this->pdo->prepare(
+                'SELECT COUNT(*) FROM RESERVATION WHERE Id_Res = :resource_id'
+            );
+            $reservations->execute(['resource_id' => $resourceId]);
+            if ((int) $reservations->fetchColumn() > 0) {
+                throw new RuntimeException(
+                    'Cette ressource est encore réservée. Retirez d’abord ses réservations.'
+                );
+            }
+
+            $delete = $this->pdo->prepare(
+                'DELETE FROM RESSOURCE WHERE Id_Res = :resource_id'
+            );
+            $delete->execute(['resource_id' => $resourceId]);
+            $this->pdo->commit();
+        } catch (Throwable $exception) {
+            if ($this->pdo->inTransaction()) {
+                $this->pdo->rollBack();
+            }
+            throw $exception;
+        }
+    }
+
+    private function exists(int $resourceId): bool
+    {
+        $query = $this->pdo->prepare(
+            'SELECT 1 FROM RESSOURCE WHERE Id_Res = :resource_id'
+        );
+        $query->execute(['resource_id' => $resourceId]);
+
+        return $query->fetchColumn() !== false;
     }
 }

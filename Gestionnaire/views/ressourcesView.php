@@ -26,6 +26,44 @@ ob_start();
         </form>
     </div>
 
+    <?php if ($actionError !== ''): ?>
+        <p class="resource-detail-feedback resource-detail-feedback--error" role="alert"><?= lang_text($actionError) ?></p>
+    <?php elseif ($notice !== ''): ?>
+        <p class="resource-detail-feedback resource-detail-feedback--success" role="status"><?= $escape($notice) ?></p>
+    <?php endif; ?>
+
+    <details class="resource-management" open>
+        <summary><?= lang_text('Ajouter une ressource') ?></summary>
+        <form class="resource-management-form" method="post" action="<?= app_url('index.php?page=gestionnaire-ressources') ?>">
+            <input type="hidden" name="action" value="create_resource">
+            <input type="hidden" name="csrf_token" value="<?= $escape($csrfToken) ?>">
+            <label>
+                <span><?= lang_text('Nom') ?></span>
+                <input type="text" name="name" maxlength="50" required>
+            </label>
+            <label>
+                <span><?= lang_text('Type') ?></span>
+                <input type="text" name="type" maxlength="50" required>
+            </label>
+            <label>
+                <span><?= lang_text('Poids (kg)') ?></span>
+                <input type="number" name="weight" min="0" max="99999999.99" step="0.01">
+            </label>
+            <label>
+                <span><?= lang_text('Stockage') ?></span>
+                <input type="text" name="storage" maxlength="50">
+            </label>
+            <label>
+                <span><?= lang_text('Disponibilité') ?></span>
+                <select name="available" required>
+                    <option value="1"><?= lang_text('Disponible') ?></option>
+                    <option value="0"><?= lang_text('Indisponible') ?></option>
+                </select>
+            </label>
+            <button class="manager-action-button" type="submit"><?= lang_text('Ajouter') ?></button>
+        </form>
+    </details>
+
     <table class="manager-data-table resource-table">
         <colgroup>
             <col class="resource-table__name-column">
@@ -49,7 +87,10 @@ ob_start();
             <?php else: ?>
                 <?php foreach ($resources as $resource): ?>
                     <tr>
-                        <td><a href="<?= app_url('index.php?page=gestionnaire-ressource-detail&id=' . $resource['id']) ?>"><?= $escape($resource['name']) ?></a></td>
+                        <td>
+                            <a href="<?= app_url('index.php?page=gestionnaire-ressource-detail&id=' . $resource['id']) ?>"><?= $escape($resource['name']) ?></a>
+                            <br><a class="resource-table__edit" href="<?= app_url('index.php?page=gestionnaire-ressource-detail&id=' . $resource['id']) ?>"><?= lang_text('Modifier') ?></a>
+                        </td>
                         <td>
                             <span><?= lang_text('Type : {type}', ['type' => $resource['type']]) ?></span>
                             <?php if ($resource['weight'] !== null): ?>

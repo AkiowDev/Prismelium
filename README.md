@@ -5,7 +5,7 @@ Espace de travail pour Prismelium
 - Connexion : Participant, Gestionnaire, Enseignant-Chercheur
 - Messagerie -> à faire : Send Brouillons, pourriels, sélectionner contact pour envoyer
 - Enseignant-Chercheur : Gestion du planning des séances
-- Gestionnaire : Quasi tout à faire
+- Gestionnaire : consultation des expérimentations, validation/refus des séances, gestion des ressources et réservations
 - Participant : Création session exp + questionnaire
 
 ## Ce qu'il reste à faire : 

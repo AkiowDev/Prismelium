@@ -5,6 +5,7 @@ namespace Prismelium\Models;
 
 use DateTimeImmutable;
 use PDO;
+use RuntimeException;
 
 final class GestionnairePlanningModele
 {
@@ -57,5 +58,59 @@ final class GestionnairePlanningModele
         $query->execute($parameters);
 
         return $query->fetchAll();
+    }
+
+    public function decideSession(int $teamId, int $sessionId, string $decision): void
+    {
+        if (!in_array($decision, ['approve', 'reject'], true)) {
+            throw new RuntimeException('La décision demandée est invalide.');
+        }
+
+        $this->pdo->beginTransaction();
+        try {
+            $session = $this->pdo->prepare(
+                'SELECT s.Statut_Ses
+                 FROM `SESSION` s
+                 INNER JOIN EXPERIMENTATION e ON e.Id_Exp = s.Id_Exp
+                 WHERE s.Id_Ses = :session_id AND e.Id_Equipe = :team_id
+                 FOR UPDATE'
+            );
+            $session->execute([
+                'session_id' => $sessionId,
+                'team_id' => $teamId,
+            ]);
+            $status = $session->fetchColumn();
+            if ($status === false) {
+                throw new RuntimeException('Cette séance n’est pas accessible à votre équipe.');
+            }
+
+            $normalizedStatus = strtolower(strtr((string) $status, [
+                'À' => 'a',
+                'à' => 'a',
+                'É' => 'e',
+                'È' => 'e',
+                'é' => 'e',
+                'è' => 'e',
+            ]));
+            if (!in_array($normalizedStatus, ['en attente', 'a valider', 'pending'], true)) {
+                throw new RuntimeException('Cette séance n’est plus en attente de validation.');
+            }
+
+            $update = $this->pdo->prepare(
+                'UPDATE `SESSION`
+                 SET Statut_Ses = :status
+                 WHERE Id_Ses = :session_id'
+            );
+            $update->execute([
+                'status' => $decision === 'approve' ? 'Planifiee' : 'Refusee',
+                'session_id' => $sessionId,
+            ]);
+            $this->pdo->commit();
+        } catch (\Throwable $exception) {
+            if ($this->pdo->inTransaction()) {
+                $this->pdo->rollBack();
+            }
+            throw $exception;
+        }
     }
 }

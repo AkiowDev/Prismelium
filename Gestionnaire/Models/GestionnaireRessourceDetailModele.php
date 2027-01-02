@@ -107,10 +107,11 @@ final class GestionnaireRessourceDetailModele
         $this->pdo->beginTransaction();
         try {
             $resource = $this->pdo->prepare(
-                'SELECT Id_Res FROM RESSOURCE WHERE Id_Res = :resource_id FOR UPDATE'
+                'SELECT Dispo_Res FROM RESSOURCE WHERE Id_Res = :resource_id FOR UPDATE'
             );
             $resource->execute(['resource_id' => $resourceId]);
-            if ($resource->fetchColumn() === false) {
+            $resourceAvailability = $resource->fetchColumn();
+            if ($resourceAvailability === false) {
                 throw new RuntimeException('Cette ressource est introuvable.');
             }
 
@@ -138,6 +139,9 @@ final class GestionnaireRessourceDetailModele
                 if (!isset($validSessionIds[$sessionId])) {
                     throw new RuntimeException('Une séance sélectionnée n’appartient pas à cette expérimentation.');
                 }
+            }
+            if (!(bool) $resourceAvailability && $selectedSessionIds !== []) {
+                throw new RuntimeException('Une ressource indisponible ne peut pas être réservée.');
             }
 
             $delete = $this->pdo->prepare(

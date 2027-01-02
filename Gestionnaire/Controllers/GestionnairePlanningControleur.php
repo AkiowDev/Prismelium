@@ -4,9 +4,11 @@ declare(strict_types=1);
 namespace Prismelium\Controllers;
 
 use DateTimeImmutable;
+use PDOException;
 use Prismelium\Controleur;
 use Prismelium\GardeGestionnaire;
 use Prismelium\Models\GestionnairePlanningModele;
+use RuntimeException;
 
 final class GestionnairePlanningControleur extends Controleur
 {
@@ -27,16 +29,17 @@ final class GestionnairePlanningControleur extends Controleur
         $model = new GestionnairePlanningModele();
         $experiments = $model->experimentsForTeam((int) $teamId);
         $actionError = '';
-
-        $weekStart = $this->parseWeekStart($_GET['week'] ?? null);
-        if (isset($_GET['week']) && $weekStart === null) {
+        $requestMethod = $_SERVER['REQUEST_METHOD'] ?? 'GET';
+        $requestValues = $requestMethod === 'POST' ? $_POST : $_GET;
+        $weekStart = $this->parseWeekStart($requestValues['week'] ?? null);
+        if (array_key_exists('week', $requestValues) && $weekStart === null) {
             http_response_code(400);
             $actionError = 'La semaine sélectionnée est invalide.';
         }
         $weekStart ??= $this->currentWeekStart();
 
         $selectedExperimentId = null;
-        $rawExperimentId = $_GET['experiment_id'] ?? null;
+        $rawExperimentId = $requestValues['experiment_id'] ?? null;
         if ($rawExperimentId !== null && $rawExperimentId !== '') {
             $selectedExperimentId = $this->parsePositiveId($rawExperimentId);
             if ($selectedExperimentId === null) {
@@ -57,6 +60,36 @@ final class GestionnairePlanningControleur extends Controleur
             }
         }
 
+        if ($requestMethod === 'POST' && $actionError === '') {
+            $sessionId = $this->parsePositiveId($_POST['session_id'] ?? null);
+            $decision = $_POST['decision'] ?? null;
+            if (!\csrf_is_valid($_POST['csrf_token'] ?? null)) {
+                http_response_code(400);
+                $actionError = 'La requête a expiré. Rechargez la page et réessayez.';
+            } elseif ($sessionId === null || !is_string($decision)) {
+                http_response_code(400);
+                $actionError = 'La séance sélectionnée est invalide.';
+            } else {
+                try {
+                    $model->decideSession((int) $teamId, $sessionId, $decision);
+                    $query = [
+                        'page' => 'gestionnaire-planning',
+                        'week' => $weekStart->format('Y-m-d'),
+                        'notice' => $decision === 'approve' ? 'approved' : 'rejected',
+                    ];
+                    if ($selectedExperimentId !== null) {
+                        $query['experiment_id'] = $selectedExperimentId;
+                    }
+                    $this->redirect('index.php?' . http_build_query($query));
+                } catch (PDOException $exception) {
+                    error_log('Session decision failed: ' . $exception->getMessage());
+                    $actionError = 'La décision sur la séance n’a pas pu être enregistrée.';
+                } catch (RuntimeException $exception) {
+                    $actionError = $exception->getMessage();
+                }
+            }
+        }
+
         $days = $this->buildDays($weekStart);
         $dayIndexes = [];
         foreach ($days as $index => $day) {
@@ -64,11 +97,31 @@ final class GestionnairePlanningControleur extends Controleur
         }
 
         $sessionsByDay = array_fill(0, count($days), []);
+        $pendingSessions = [];
         $sessions = $actionError === ''
             ? $model->sessionsForWeek((int) $teamId, $weekStart, $selectedExperimentId)
             : [];
         foreach ($sessions as $session) {
             $date = (string) $session['Date_Ses'];
+            $status = strtolower(strtr(trim((string) $session['Statut_Ses']), [
+                'À' => 'a',
+                'à' => 'a',
+                'É' => 'e',
+                'È' => 'e',
+                'é' => 'e',
+                'è' => 'e',
+            ]));
+            if (in_array($status, ['en attente', 'a valider', 'pending'], true)) {
+                $sessionDate = new DateTimeImmutable($date);
+                $pendingSessions[] = [
+                    'id' => (int) $session['Id_Ses'],
+                    'experiment' => (string) $session['Nom_Exp'],
+                    'date' => $sessionDate->format(\language_code() === 'EN' ? 'm/d/Y' : 'd/m/Y'),
+                    'start_time' => substr((string) $session['Debut_Ses'], 0, 5),
+                    'end_time' => substr((string) $session['Fin_Ses'], 0, 5),
+                    'status' => (string) $session['Statut_Ses'],
+                ];
+            }
             if (!isset($dayIndexes[$date])) {
                 continue;
             }
@@ -85,7 +138,14 @@ final class GestionnairePlanningControleur extends Controleur
             'selectedExperimentId' => $selectedExperimentId,
             'weekStart' => $weekStart,
             'days' => $days,
+            'pendingSessions' => $pendingSessions,
             'actionError' => $actionError,
+            'notice' => \lang_text(match ($_GET['notice'] ?? '') {
+                'approved' => 'La séance a été validée.',
+                'rejected' => 'La séance a été refusée.',
+                default => '',
+            }),
+            'csrfToken' => \csrf_token(),
         ]);
     }
 
@@ -154,10 +214,21 @@ final class GestionnairePlanningControleur extends Controleur
             : max(2, (int) round(($visibleStart - self::DAY_START_MINUTES) * self::PIXELS_PER_HOUR / 60) + 2);
         $top = min($top, self::CALENDAR_HEIGHT - $height - 2);
         $status = trim((string) $session['Statut_Ses']);
-        $normalizedStatus = strtolower(strtr($status, ['é' => 'e', 'è' => 'e']));
-        $statusClass = in_array($normalizedStatus, ['en attente', 'a valider', 'pending'], true)
-            ? 'pending'
-            : 'approved';
+        $normalizedStatus = strtolower(strtr($status, [
+            'À' => 'a',
+            'à' => 'a',
+            'É' => 'e',
+            'È' => 'e',
+            'é' => 'e',
+            'è' => 'e',
+        ]));
+        if (in_array($normalizedStatus, ['en attente', 'a valider', 'pending'], true)) {
+            $statusClass = 'pending';
+        } elseif (in_array($normalizedStatus, ['refusee', 'declined', 'rejected'], true)) {
+            $statusClass = 'rejected';
+        } else {
+            $statusClass = 'approved';
+        }
 
         return [
             'id' => (int) $session['Id_Ses'],

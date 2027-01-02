@@ -23,6 +23,46 @@ ob_start();
         · <?= lang_text($resource['available'] ? 'Disponible' : 'Indisponible') ?>
     </p>
 
+    <section class="resource-management" aria-labelledby="resource-edit-heading">
+        <h3 id="resource-edit-heading"><?= lang_text('Modifier la ressource') ?></h3>
+        <form class="resource-management-form" method="post" action="<?= app_url('index.php?page=gestionnaire-ressources') ?>">
+            <input type="hidden" name="action" value="update_resource">
+            <input type="hidden" name="resource_id" value="<?= (int) $resource['id'] ?>">
+            <input type="hidden" name="csrf_token" value="<?= $escape($csrfToken) ?>">
+            <label>
+                <span><?= lang_text('Nom') ?></span>
+                <input type="text" name="name" value="<?= $escape($resource['name']) ?>" maxlength="50" required>
+            </label>
+            <label>
+                <span><?= lang_text('Type') ?></span>
+                <input type="text" name="type" value="<?= $escape($resource['type']) ?>" maxlength="50" required>
+            </label>
+            <label>
+                <span><?= lang_text('Poids (kg)') ?></span>
+                <input type="number" name="weight" value="<?= $escape($resource['weight'] ?? '') ?>" min="0" max="99999999.99" step="0.01">
+            </label>
+            <label>
+                <span><?= lang_text('Stockage') ?></span>
+                <input type="text" name="storage" value="<?= $escape($resource['storage']) ?>" maxlength="50">
+            </label>
+            <label>
+                <span><?= lang_text('Disponibilité') ?></span>
+                <select name="available" required>
+                    <option value="1" <?= $resource['available'] ? 'selected' : '' ?>><?= lang_text('Disponible') ?></option>
+                    <option value="0" <?= !$resource['available'] ? 'selected' : '' ?>><?= lang_text('Indisponible') ?></option>
+                </select>
+            </label>
+            <button class="manager-action-button" type="submit"><?= lang_text('Enregistrer les modifications') ?></button>
+        </form>
+        <form class="resource-delete-form" method="post" action="<?= app_url('index.php?page=gestionnaire-ressources') ?>">
+            <input type="hidden" name="action" value="delete_resource">
+            <input type="hidden" name="resource_id" value="<?= (int) $resource['id'] ?>">
+            <input type="hidden" name="csrf_token" value="<?= $escape($csrfToken) ?>">
+            <p><?= lang_text('Une ressource réservée ne peut pas être supprimée.') ?></p>
+            <button class="manager-action-button manager-action-button--danger" type="submit"><?= lang_text('Supprimer la ressource') ?></button>
+        </form>
+    </section>
+
     <?php if ($actionError !== ''): ?>
         <p class="resource-detail-feedback resource-detail-feedback--error" role="alert"><?= $escape($actionError) ?></p>
     <?php elseif ($notice !== ''): ?>
@@ -74,6 +114,9 @@ ob_start();
                 <p><?= lang_text('Cette expérimentation ne contient aucune séance.') ?></p>
             <?php else: ?>
                 <p><?= lang_text('Cochez les séances où la ressource doit être réservée, puis enregistrez.') ?></p>
+                <?php if (!$resource['available']): ?>
+                    <p class="resource-detail-feedback" role="status"><?= lang_text('Ressource indisponible : retirez ses réservations existantes.') ?></p>
+                <?php endif; ?>
                 <form method="post" action="<?= app_url('index.php') ?>" class="resource-session-form">
                     <input type="hidden" name="page" value="gestionnaire-ressource-detail">
                     <input type="hidden" name="resource_id" value="<?= (int) $resource['id'] ?>">
@@ -87,6 +130,7 @@ ob_start();
                                     name="session_ids[]"
                                     value="<?= (int) $session['id'] ?>"
                                     <?= $session['reserved'] ? 'checked' : '' ?>
+                                    <?= !$resource['available'] && !$session['reserved'] ? 'disabled' : '' ?>
                                 >
                                 <span>
                                     <strong><?= $escape($session['date']) ?> · <?= $escape($session['start']) ?>–<?= $escape($session['end']) ?></strong>

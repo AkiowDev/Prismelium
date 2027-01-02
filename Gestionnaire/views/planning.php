@@ -62,6 +62,40 @@ ob_start();
 
     <?php if ($actionError !== ''): ?>
         <p class="planning-feedback" role="alert"><?= lang_text($actionError) ?></p>
+    <?php elseif ($notice !== ''): ?>
+        <p class="planning-feedback" role="status"><?= $escape($notice) ?></p>
+    <?php endif; ?>
+
+    <?php if ($pendingSessions !== []): ?>
+        <section class="planning-review" aria-labelledby="planning-review-heading">
+            <h3 id="planning-review-heading"><?= lang_text('Séances en attente de validation') ?></h3>
+            <ul class="planning-review__list">
+                <?php foreach ($pendingSessions as $session): ?>
+                    <li class="planning-review__item">
+                        <div>
+                            <strong><?= $escape($session['experiment']) ?></strong>
+                            <span><?= $escape($session['date']) ?> · <?= $escape($session['start_time']) ?>–<?= $escape($session['end_time']) ?></span>
+                        </div>
+                        <div class="planning-review__actions">
+                            <?php foreach (['approve' => 'Valider', 'reject' => 'Refuser'] as $decision => $label): ?>
+                                <form method="post" action="<?= app_url('index.php?page=gestionnaire-planning') ?>">
+                                    <input type="hidden" name="week" value="<?= $escape($weekStart->format('Y-m-d')) ?>">
+                                    <input type="hidden" name="session_id" value="<?= (int) $session['id'] ?>">
+                                    <input type="hidden" name="decision" value="<?= $escape($decision) ?>">
+                                    <input type="hidden" name="csrf_token" value="<?= $escape($csrfToken) ?>">
+                                    <?php if ($selectedExperimentId !== null): ?>
+                                        <input type="hidden" name="experiment_id" value="<?= (int) $selectedExperimentId ?>">
+                                    <?php endif; ?>
+                                    <button class="manager-action-button" type="submit">
+                                        <?= lang_text($label) ?>
+                                    </button>
+                                </form>
+                            <?php endforeach; ?>
+                        </div>
+                    </li>
+                <?php endforeach; ?>
+            </ul>
+        </section>
     <?php endif; ?>
 
     <?php if ($experiments === []): ?>
