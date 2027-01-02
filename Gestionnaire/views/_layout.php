@@ -14,24 +14,24 @@ $lastName = is_string($_SESSION['user_last_name'] ?? null) ? $_SESSION['user_las
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="<?= app_url('Gestionnaire/Views/gestionnaire-pages.css?v=11') ?>">
+    <link rel="stylesheet" href="<?= app_url('Gestionnaire/Views/gestionnaire-pages.css?v=14') ?>">
     <link rel="stylesheet" href="<?= app_url('components/mention-special.css?v=1') ?>">
     <title><?= htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8') ?> — Prismelium</title>
 </head>
 <body class="gestionnaire-page">
     <aside class="gestionnaire-sidebar">
-        <a class="gestionnaire-sidebar__brand" href="<?= app_url('index.php?page=gestionnaire') ?>" aria-label="Accueil Gestionnaire">
+        <a class="gestionnaire-sidebar__brand" href="<?= app_url('index.php?page=gestionnaire') ?>" aria-label="<?= lang_text('Accueil') ?>">
             <img src="<?= app_url('images/brain-logo.png') ?>" alt="Prismelium">
         </a>
 
-        <nav class="gestionnaire-sidebar__navigation" aria-label="Navigation principale">
+        <nav class="gestionnaire-sidebar__navigation" aria-label="<?= lang_text('Navigation principale') ?>">
             <?php foreach ($navigation as $item): ?>
                 <a
                     href="<?= htmlspecialchars($item['href'], ENT_QUOTES, 'UTF-8') ?>"
                     class="<?= $activePage === $item['key'] ? 'is-active' : '' ?>"
                     <?= $activePage === $item['key'] ? 'aria-current="page"' : '' ?>
                 >
-                    <?= htmlspecialchars($item['label'], ENT_QUOTES, 'UTF-8') ?>
+                    <?= lang_text($item['label']) ?>
                 </a>
             <?php endforeach; ?>
         </nav>

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="<?= app_url('Gestionnaire/css/menuGest.css?v=4') ?>">
+    <link rel="stylesheet" href="<?= app_url('Gestionnaire/css/menuGest.css?v=7') ?>">
     <link rel="stylesheet" href="<?= app_url('components/mention-special.css?v=1') ?>">
     <title><?= lang_text('Prismelium - Gestionnaire') ?></title>
 </head>

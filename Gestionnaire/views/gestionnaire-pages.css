@@ -1,7 +1,7 @@
 :root {
     color-scheme: light;
     font-family: Poppins, Inter, Arial, sans-serif;
-    --manager-sidebar-width: clamp(220px, 21.39vw, 308px);
+    --manager-sidebar-width: clamp(220px, 21.4vw, 308px);
     --manager-sidebar-color: #282f63;
     --manager-orange: #d4451b;
     --manager-red: #b54321;
@@ -77,6 +77,11 @@ body.gestionnaire-page {
     height: 2px;
     background: #fff;
     content: "";
+}
+
+html[lang="en"] .gestionnaire-sidebar__navigation a[href*="page=gestionnaire-planning"] {
+    font-size: clamp(14px, 1.2vw, 18px);
+    white-space: nowrap;
 }
 
 .gestionnaire-sidebar__navigation a:focus-visible,
@@ -755,7 +760,7 @@ body.gestionnaire-page {
 
 html[data-theme="dark"] {
     color-scheme: dark;
-    --manager-sidebar-color: #1b2147;
+    --manager-sidebar-color: #282f63;
     --manager-orange: #ff7652;
     --manager-red: #d65b36;
     --manager-gray: #2a3241;

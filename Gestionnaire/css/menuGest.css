@@ -94,6 +94,11 @@ input {
     content: "";
 }
 
+html[lang="en"] .barre-laterale__navigation a[href*="page=gestionnaire-planning"] {
+    font-size: clamp(14px, 1.2vw, 18px);
+    white-space: nowrap;
+}
+
 /* LOGO UNIVERSITE */
 
 .barre-laterale__logo-universite {
@@ -332,7 +337,7 @@ input {
 
 html[data-theme="dark"] {
     color-scheme: dark;
-    --sidebar-color: #1b2147;
+    --sidebar-color: #282f63;
     --title-color: #ff7652;
 }
 
